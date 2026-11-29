@@ -69,12 +69,12 @@
           me = prev.callPackage ./packages { inherit inputs; } // { inherit inputs; };
         })];
 
-        patchOverlaysWithLinuxLava = nixpkgs: arch: ([(self: super: {
-          linuxLavaNixpkgs = import nixpkgs {
-            overlays = [ (import ./overlays/linux-lava.nix) ] ++ overlays;
-            system = arch;
-          };
-        })] ++ overlays);
+      patchOverlaysWithLinuxLava = nixpkgs: arch: ([(self: super: {
+        linuxLavaNixpkgs = import nixpkgs {
+          overlays = [ (import ./overlays/linux-lava.nix) ] ++ overlays;
+          system = arch;
+        };
+      })] ++ overlays);
 
       mkSystem =
         if !(self ? rev) then throw "Dirty git tree detected." else
@@ -104,12 +104,16 @@
       packages."x86_64-linux" =
         let
           pkgs = import nixpkgs rec {
-            overlays = patchOverlaysWithLinuxLava nixpkgs system;
+            overlays = (patchOverlaysWithLinuxLava nixpkgs system) ++ [
+              inputs.neovim-nightly.overlays.default
+            ];
             system = "x86_64-linux";
           };
         in
         {
           inherit (pkgs.me) linux-lava spotify-adblock;
+          inherit (pkgs) neovim;
+          niri = inputs.niri.packages.x86_64-linux.niri;
           linux-lava-ccache = pkgs.me.linux-lava.override { useCcache = true; };
         };
     };
