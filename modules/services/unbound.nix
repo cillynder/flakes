@@ -36,6 +36,10 @@ in {
         ];
       }];
 
+      remote-control = {
+        control-enable = true;
+      };
+
       server = {
         interface = [ "0.0.0.0" "::0" ];
         access-control = [
