@@ -28,27 +28,27 @@ let
       publicKey = "6nVhazYdmC15A/nke9VrqIg3sOBVOmqj4GEsyBq7MVo=";
       allowedIPs = [ "10.100.0.3/32" "${gcSecrets.wireguard.ipv6Subnet}:3" "fd0d::3" ];
       interfaces = {
-        wg0 = { peers = [ server6OnlyPeer ]; };
+        wg0 = { peers = [ server6OnlyPeer ]; autostart = false; };
         wg1 = { peers = [ serverPeer ]; autostart = false; };
-        wg2 = { peers = [ serverLocalOnlyPeer ]; autostart = false; };
+        wg2 = { peers = [ serverLocalOnlyPeer ]; autostart = true; };
       };
     };
     anemone = {
       publicKey = "px5+JNdAmqBvUC++DhiJrUBRAr+BYP6iYVt4sbhPTWY=";
       allowedIPs = [ "10.100.0.4/32" "${gcSecrets.wireguard.ipv6Subnet}:4" "fd0d::4" ];
       interfaces = {
-        wg0 = { peers = [ server6OnlyPeer ]; };
+        wg0 = { peers = [ server6OnlyPeer ]; autostart = false; };
         wg1 = { peers = [ serverPeer ]; autostart = false; };
-        wg2 = { peers = [ serverLocalOnlyPeer ]; autostart = false; };
+        wg2 = { peers = [ serverLocalOnlyPeer ]; autostart = true; };
       };
     };
     hibiscus = {
       publicKey = "vQ5a2KMrwi7RCRsD0yvog+n35vQYFuvwiPn+W4lbRBw=";
       allowedIPs = [ "10.100.0.5/32" "${gcSecrets.wireguard.ipv6Subnet}:5" "fd0d::5" ];
       interfaces = {
-        wg0 = { peers = [ server6OnlyPeer ]; };
+        wg0 = { peers = [ server6OnlyPeer ]; autostart = false; };
         wg1 = { peers = [ serverPeer ]; autostart = false; };
-        wg2 = { peers = [ serverLocalOnlyPeer ]; autostart = false; };
+        wg2 = { peers = [ serverLocalOnlyPeer ]; autostart = true; };
       };
     };
     hazel = {
