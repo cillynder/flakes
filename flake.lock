@@ -585,6 +585,26 @@
         "type": "github"
       }
     },
+    "ncro": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796049726,
+        "narHash": "sha256-J7juFDBeOrdS3HHScHLAW/mkqHdGNOyFNZ7hsCq9yJQ=",
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "rev": "d70955e7cfea5e7362b611d40fa534dcd7860a39",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "type": "github"
+      }
+    },
     "neovim-nightly": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -1148,6 +1168,7 @@
         "fast-syntax-highlighting": "fast-syntax-highlighting",
         "home-manager": "home-manager",
         "linux-tkg": "linux-tkg",
+        "ncro": "ncro",
         "neovim-nightly": "neovim-nightly",
         "niks3": "niks3",
         "niri": "niri",
