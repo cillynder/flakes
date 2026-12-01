@@ -27,11 +27,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796126113,
-        "narHash": "sha256-n16l7Kl4PFXjlDu0sMZuT44wjgHrOHr+nY7GzG1hqYA=",
+        "lastModified": 1796126443,
+        "narHash": "sha256-Hv+jo/Pa0qigoXmoaRiS3zi1R69RkrTRLOs/ZKyXxVk=",
         "ref": "qt",
-        "rev": "ae30659d29266225ecdf661842370f077c09c9a8",
-        "revCount": 8426,
+        "rev": "4f7c804f2f9a3677b3b275dcb15ce9630859f16b",
+        "revCount": 8427,
         "type": "git",
         "url": "https://lab.lava.moe/qtnetwork/continuwuity"
       },
