@@ -57,22 +57,22 @@
         useACMEHost = "qtnet.work";
         forceSSL = true;
         locations."/".extraConfig = "return 302 'https://qtnet.work';";
-        locations."/.well-known/matrix".proxyPass = "http://${client6}:${toString ports.continuwuity}";
+        locations."/.well-known/matrix".proxyPass = "http://[${client6}]:${toString ports.continuwuity}";
         locations."/_matrix" = {
-          proxyPass = "http://${client6}:${toString ports.continuwuity}";
+          proxyPass = "http://[${client6}]:${toString ports.continuwuity}";
           extraConfig = ''
             client_max_body_size 500M;
           '';
         };
-        locations."/_conduwuit".proxyPass = "http://${client6}:${toString ports.continuwuity}";
-        locations."/_continuwuity".proxyPass = "http://${client6}:${toString ports.continuwuity}";
+        locations."/_conduwuit".proxyPass = "http://[${client6}]:${toString ports.continuwuity}";
+        locations."/_continuwuity".proxyPass = "http://[${client6}]:${toString ports.continuwuity}";
       };
 
       services.nginx.virtualHosts."${fqdns.name}" = {
         useACMEHost = "qtnet.work";
         forceSSL = true;
-        locations."/_continuwuity".proxyPass = "http://${client6}:${toString ports.continuwuity}";
-        locations."/.well-known/matrix".proxyPass = "http://${client6}:${toString ports.continuwuity}";
+        locations."/_continuwuity".proxyPass = "http://[${client6}]:${toString ports.continuwuity}";
+        locations."/.well-known/matrix".proxyPass = "http://[${client6}]:${toString ports.continuwuity}";
       };
 
       services.nginx.virtualHosts."${fqdns.livekit}" = {
