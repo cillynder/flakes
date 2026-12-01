@@ -51,7 +51,15 @@ in {
       };
 
       experiments = {
-        msc4174 = true;
+        msc3814 = true;  # MSC3814: Dehydrated devices with SSSS
+        msc4155 = false; # MSC4155: Invite filtering | no sable support yet
+        msc4174 = true;  # MSC4174: Web push
+        msc4406 = false; # MSC4406: `M_SENDER_IGNORED` error code | no sable support yet
+        msc4484 = false; # MSC4484: Server Administration OAuth Scope
+        msc4494 = false; # MSC4494: Membership-based invite blocking | no sable support yet
+        msc4495 = true;  # MSC4495: Selective Presence
+        msc4556 = true;  # MSC4556: Notary request limits
+        msc4560 = true;  # MSC4560: Stripped state requests over federation
       };
     };
   };
