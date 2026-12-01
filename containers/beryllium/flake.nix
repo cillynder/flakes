@@ -28,7 +28,8 @@
       host4 = subnet4 1;
       client4 = subnet4 2;
 
-      addresses = [ client4 client6 ];
+      # addresses = [ client4 client6 ];
+      addresses = [ client4 ];
 
       ports = {
         continuwuity = 6167;
@@ -105,8 +106,8 @@
         privateNetwork = true;
         hostAddress = host4;
         localAddress = client4;
-        hostAddress6 = host6;
-        localAddress6 = client6;
+        # hostAddress6 = host6;
+        # localAddress6 = client6;
         nixpkgs = nixpkgs;
         ephemeral = true;
         config = { imports = [ ./configuration.nix ]; };
