@@ -28,18 +28,20 @@ in {
       address = [ "10.30.2.2" ];
       port = [ ports.continuwuity ];
       max_request_size = 500 * 1024 * 1024;
-      server_name = "qtnet.work";
+      server_name = fqdns.name;
       allow_registration = true;
       allow_outgoing_presence = true;
       allow_sticky_events = true;
       auto_join_rooms = [ "#announce:${fqdns.name}" ];
       url_preview_domain_explicit_allowlist = [ "*" ];
       url_preview_allow_audio_video = true;
+      federation_timeout = 180;
 
       well_known = {
         client = "https://${fqdns.server}";
         server = "${fqdns.server}:443";
         support_email = "qtnet@lava.moe";
+        support_mxid = "@cilly:${fqdns.name}";
         support_pgp_key = "openpgp4fpr:059F098EBF0E9A13E10A46BF6500251E087653C9";
       };
 
@@ -88,7 +90,7 @@ in {
     port = ports.livekitJwt;
     inherit keyFile;
   };
-  systemd.services.lk-jwt-service.environment.LIVEKIT_FULL_ACCESS_HOMESERVERS = "qtnet.work";
+  systemd.services.lk-jwt-service.environment.LIVEKIT_FULL_ACCESS_HOMESERVERS = fqdns.name;
 
   # LiveKit/Keygen
   systemd.services.livekit-key = {
@@ -113,7 +115,7 @@ in {
     settings = {
       homeserver = {
         address = "https://${fqdns.server}";
-        domain = "qtnet.work";
+        domain = fqdns.name;
       };
       bridge = {
         backfill.forward_limits = {
@@ -130,12 +132,12 @@ in {
         };
         direct_media = {
           enabled = true;
-          server_name = "md-proxy.qtnet.work";
+          server_name = fqdns.mautrixProxy;
           server_key = "$MD_DM_KEY";
         };
         permissions = {
-          "qtnet.work" = "user";
-          "@cilly:qtnet.work" = "admin";
+          "${fqdns.name}" = "user";
+          "@cilly:${fqdns.name}" = "admin";
         };
       };
       appservice = {
