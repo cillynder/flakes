@@ -18,9 +18,17 @@
         livekit = "livekit.qtnet.work";
         mautrixProxy = "md-proxy.qtnet.work";
       };
-      subnet = "2";
+      subnetId = "2";
 
-      clientIp = "10.30.${subnet}.2";
+      subnet6 = x: "fd0d:1::${subnetId}:${toString x}";
+      host6 = subnet6 1;
+      client6 = subnet6 2;
+
+      subnet4 = x: "10.30.${subnetId}.${toString x}";
+      host4 = subnet4 1;
+      client4 = subnet4 2;
+
+      addresses = [ client4 client6 ];
 
       ports = {
         continuwuity = 6167;
@@ -49,22 +57,22 @@
         useACMEHost = "qtnet.work";
         forceSSL = true;
         locations."/".extraConfig = "return 302 'https://qtnet.work';";
-        locations."/.well-known/matrix".proxyPass = "http://${clientIp}:${toString ports.continuwuity}";
+        locations."/.well-known/matrix".proxyPass = "http://${client6}:${toString ports.continuwuity}";
         locations."/_matrix" = {
-          proxyPass = "http://${clientIp}:${toString ports.continuwuity}";
+          proxyPass = "http://${client6}:${toString ports.continuwuity}";
           extraConfig = ''
             client_max_body_size 500M;
           '';
         };
-        locations."/_conduwuit".proxyPass = "http://${clientIp}:${toString ports.continuwuity}";
-        locations."/_continuwuity".proxyPass = "http://${clientIp}:${toString ports.continuwuity}";
+        locations."/_conduwuit".proxyPass = "http://${client6}:${toString ports.continuwuity}";
+        locations."/_continuwuity".proxyPass = "http://${client6}:${toString ports.continuwuity}";
       };
 
       services.nginx.virtualHosts."${fqdns.name}" = {
         useACMEHost = "qtnet.work";
         forceSSL = true;
-        locations."/_continuwuity".proxyPass = "http://${clientIp}:${toString ports.continuwuity}";
-        locations."/.well-known/matrix".proxyPass = "http://${clientIp}:${toString ports.continuwuity}";
+        locations."/_continuwuity".proxyPass = "http://${client6}:${toString ports.continuwuity}";
+        locations."/.well-known/matrix".proxyPass = "http://${client6}:${toString ports.continuwuity}";
       };
 
       services.nginx.virtualHosts."${fqdns.livekit}" = {
@@ -74,10 +82,10 @@
           extraConfig = ''
             proxy_buffering off;
           '';
-          proxyPass = "http://${clientIp}:${toString ports.livekitJwt}";
+          proxyPass = "http://${client4}:${toString ports.livekitJwt}";
         };
         locations."/" = {
-          proxyPass = "http://${clientIp}:${toString ports.livekit}";
+          proxyPass = "http://${client4}:${toString ports.livekit}";
           proxyWebsockets = true;
         };
       };
@@ -86,7 +94,7 @@
         useACMEHost = "qtnet.work";
         forceSSL = true;
         locations."/" = {
-          proxyPass = "http://${clientIp}:${toString ports.mautrixDiscord}";
+          proxyPass = "http://${client4}:${toString ports.mautrixDiscord}";
           proxyWebsockets = true;
         };
       };
@@ -95,12 +103,14 @@
       containers.${name} = {
         autoStart = true;
         privateNetwork = true;
-        hostAddress = "10.30.${subnet}.1";
-        localAddress = clientIp;
+        hostAddress = host4;
+        localAddress = client4;
+        hostAddress6 = host6;
+        localAddress6 = client6;
         nixpkgs = nixpkgs;
         ephemeral = true;
         config = { imports = [ ./configuration.nix ]; };
-        specialArgs = { inherit fqdns inputs ports; };
+        specialArgs = { inherit addresses fqdns inputs ports; };
 
         bindMounts."persist" = {
           hostPath = "/persist/containers/${name}";

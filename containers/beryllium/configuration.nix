@@ -1,4 +1,4 @@
-{ config, inputs, pkgs, fqdns, ports, ... }:
+{ config, inputs, pkgs, addresses, fqdns, ports, ... }:
 let
   keyFile = "/run/livekit.key";
 in {
@@ -24,8 +24,7 @@ in {
     enable = true;
     package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
     settings.global = {
-      # TODO: link this with outer container's address
-      address = [ "10.30.2.2" ];
+      address = addresses;
       port = [ ports.continuwuity ];
       max_request_size = 500 * 1024 * 1024;
       server_name = fqdns.name;
