@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    continuwuity.url = "git+https://forgejo.ellis.link/continuwuation/continuwuity";
+    continuwuity.url = "git+https://lab.lava.moe/qtnetwork/continuwuity?ref=qt";
   };
   outputs = { nixpkgs, ... } @ inputs: {
     packages."aarch64-linux".continuwuity = inputs.continuwuity.packages.aarch64-linux.default;
