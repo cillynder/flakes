@@ -4,7 +4,7 @@
 in {
   age.secrets."beszel_ed25519" = {
     file = ../../secrets/beszel_ed25519.age;
-    user = "beszel";
+    owner = "beszel";
     group = "beszel";
     mode = "400";
   };
