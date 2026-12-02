@@ -10,10 +10,11 @@
     services.nginx.virtualHosts."${fqdns.metrics}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
-      proxyWebsockets = true;
-      recommendedProxySettings = true;
 
-      locations."/".proxyPass = "http://${ip.client4}:${toString ports.grafana}";
+      locations."/" = {
+        proxyPass = "http://${ip.client4}:${toString ports.grafana}";
+        proxyWebsockets = true;
+      };
     };
   };
 
