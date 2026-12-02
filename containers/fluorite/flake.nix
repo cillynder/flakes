@@ -46,6 +46,7 @@
         "d /persist/containers/${name} 755 root users"
         "d /persist/media/music 075 nobody users"
       ];
+      me.beszel.containers = [ name ];
       containers.${name} = {
         autoStart = true;
         privateNetwork = true;

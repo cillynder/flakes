@@ -58,5 +58,10 @@ in {
     localAddrs = lib.mkOption {
       type = with lib.types; listOf str;
     };
+
+    beszel.containers = lib.mkOption {
+      type = with lib.types; nullOr (listOf str);
+      default = null;
+    };
   };
 }

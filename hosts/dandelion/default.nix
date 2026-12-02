@@ -23,6 +23,7 @@
     wireguard
 
     modules.services.banksia
+    modules.services.beszel-agent
     modules.services.beszel-hub
     modules.services.nginx
     modules.services.searxng

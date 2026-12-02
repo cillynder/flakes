@@ -55,6 +55,7 @@
       systemd.tmpfiles.rules = [
         "d /persist/containers/${name} 755 root users"
       ];
+      me.beszel.containers = [ name ];
       containers.${name} = {
         autoStart = true;
         privateNetwork = true;
