@@ -27,8 +27,8 @@ in {
       "id_ed25519.pub:${../../res/beszel_ed25519.pub}"
     ];
     ExecStartPre = lib.mkBefore [
-      ''ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519" "$STATE_DIRECTORY/beszel_data/id_ed25519"''
-      ''ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519.pub" "$STATE_DIRECTORY/beszel_data/id_ed25519.pub"''
+      ''/usr/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519" "$STATE_DIRECTORY/beszel_data/id_ed25519"''
+      ''/usr/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519.pub" "$STATE_DIRECTORY/beszel_data/id_ed25519.pub"''
     ];
   };
 }
