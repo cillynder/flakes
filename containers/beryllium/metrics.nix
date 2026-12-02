@@ -24,6 +24,8 @@
       inputs.self.rev
     ));
   in {
+    networking.firewall.allowedTCPPorts = [ ports.grafana ];
+
     fileSystems."${config.services.grafana.dataDir}" = {
       device = "/persist/grafana";
       fsType = "none";
