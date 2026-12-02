@@ -2,17 +2,7 @@
   fqdn = "health.lava.moe";
   port = 8090;
 in {
-  age.secrets."beszel_ed25519" = {
-    file = ../../secrets/beszel_ed25519.age;
-    owner = "beszel-hub";
-    group = "beszel-hub";
-    mode = "400";
-  };
-
-  systemd.tmpfiles.rules = [
-    "L+ ${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519 - - - - ${config.age.secrets."beszel_ed25519".path}"
-    "L+ ${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub - - - - ${../../res/beszel_ed25519.pub}"
-  ];
+  age.secrets."beszel_ed25519".file = ../../secrets/beszel_ed25519.age;
 
   services.nginx.virtualHosts."${fqdn}" = {
     useACMEHost = "lava.moe";
@@ -30,4 +20,9 @@ in {
       # HEARTBEAT_URL = "";
     };
   };
+
+  systemd.services.beszel-hub.serviceConfig.BindReadOnlyPaths = [
+    "${config.age.secrets."beszel_ed25519".path}:${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519"
+    "${../../res/beszel_ed25519.pub}:${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub"
+  ];
 }
