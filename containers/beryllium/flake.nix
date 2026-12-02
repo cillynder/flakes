@@ -6,9 +6,6 @@
   outputs = { nixpkgs, ... } @ inputs: {
     packages."aarch64-linux".continuwuity = inputs.continuwuity.packages.aarch64-linux.default;
 
-    nixosConfigurations.container = nixpkgs.lib.nixosSystem {
-      modules = [ ./configuration.nix ];
-    };
     nixosModule = { config, ... }:
     let
       setup = import ./setup.nix;
@@ -20,6 +17,7 @@
 
       inherit (setup) ip name;
     in {
+      age.secrets.grafana_key.file = ../../secrets/grafana_key.age;
       age.secrets.mautrix_discord_env.file = ../../secrets/mautrix_discord_env.age;
 
       imports = [
@@ -46,7 +44,7 @@
         nixpkgs = nixpkgs;
         ephemeral = true;
         config = { imports = [
-          ./configuration.nix
+          ./base.nix
           continuwuity.guest
           livekit.guest
           metrics.guest
@@ -58,6 +56,12 @@
           hostPath = "/persist/containers/${name}";
           mountPoint = "/persist";
           isReadOnly = false;
+        };
+
+        bindMounts."grafana_key" = {
+          hostPath = config.age.secrets.grafana_key.path;
+          mountPoint = "/binds/grafana_key";
+          isReadOnly = true;
         };
 
         bindMounts."mautrix_discord_env" = {

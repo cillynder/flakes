@@ -18,7 +18,7 @@
     };
   };
 
-  client = { config, inputs, pkgs, ... }: let
+  guest = { config, inputs, pkgs, ... }: let
     secret = "pm_" + (builtins.hashString "sha256" (
       "this secret... it's too insecure, isn't it?" +
       inputs.self.rev
@@ -48,6 +48,7 @@
           http_port = ports.grafana;
           enable_gzip = true;
         };
+        security.secret_key = "$__file{/binds/grafana_key}";
         analytics.reporting_enabled = false;
       };
 
@@ -96,7 +97,7 @@
 
     services.victoriametrics = {
       enable = true;
-      extraConfig = [
+      extraOptions = [
         "-httpListenAddr=:${toString ports.vicmetrics}"
       ];
 

@@ -9,10 +9,4 @@
   networking.useHostResolvConf = false;
   # TODO: link this with outer container's address
   networking.nameservers = [ "10.30.2.1" ];
-
-  imports = [
-    ./continuwuity.nix
-    ./livekit.nix
-    ./mautrix-discord.nix
-  ];
 }
