@@ -1,10 +1,8 @@
-{ config, ... }: let
+{ config, lib, ... }: let
   fqdn = "health.lava.moe";
   port = 8090;
 in {
   age.secrets."beszel_ed25519".file = ../../secrets/beszel_ed25519.age;
-  me.binds."${config.age.secrets."beszel_ed25519".path}" = "${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519";
-  me.binds."${../../res/beszel_ed25519.pub}" = "${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub";
 
   services.nginx.virtualHosts."${fqdn}" = {
     useACMEHost = "lava.moe";
@@ -21,5 +19,16 @@ in {
       # TODO: hook up with uptime kuma
       # HEARTBEAT_URL = "";
     };
+  };
+
+  systemd.services.beszel-hub.serviceConfig = {
+    LoadCredential = [
+      "id_ed25519:${config.age.secrets."beszel_ed25519".path}"
+      "id_ed25519.pub:${../../res/beszel_ed25519.pub}"
+    ];
+    ExecStartPre = lib.mkBefore [
+      ''ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519" "$STATE_DIRECTORY/beszel_data/id_ed25519"''
+      ''ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519.pub" "$STATE_DIRECTORY/beszel_data/id_ed25519.pub"''
+    ];
   };
 }
