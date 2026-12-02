@@ -52,7 +52,7 @@
           domain = fqdns.metrics;
           enable_gzip = true;
         };
-        auth.anonymous.enabled = true;
+        "auth.anonymous".enabled = true;
         security.secret_key = "$__env{GRAFANA_KEY}";
         analytics.reporting_enabled = false;
       };
