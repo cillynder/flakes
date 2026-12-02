@@ -29,8 +29,8 @@
       fsType = "none";
       options = [ "bind" ];
     };
-    fileSystems."/var/lib/${config.services.victoriametrics.stateDir}" = {
-      device = "/persist/grafana";
+    fileSystems."/var/lib/private/${config.services.victoriametrics.stateDir}" = {
+      device = "/persist/victoriametrics";
       fsType = "none";
       options = [ "bind" ];
     };
