@@ -30,7 +30,6 @@
     modules.services.unbound
     modules.services.website
 
-    inputs.c-amethyst.nixosModule
     inputs.c-beryllium.nixosModule
     inputs.c-citrine.nixosModule
     inputs.c-diamond.nixosModule
