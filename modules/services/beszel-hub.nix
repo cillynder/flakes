@@ -27,8 +27,8 @@ in {
       "id_ed25519.pub:${../../res/beszel_ed25519.pub}"
     ];
     ExecStartPre = lib.mkBefore [
-      ''${pkgs.coreutils}/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519" "$STATE_DIRECTORY/beszel_data/id_ed25519"''
-      ''${pkgs.coreutils}/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519.pub" "$STATE_DIRECTORY/beszel_data/id_ed25519.pub"''
+      ''${pkgs.coreutils}/bin/ln -sf "%d/id_ed25519" "${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519"''
+      ''${pkgs.coreutils}/bin/ln -sf "%d/id_ed25519.pub" "${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub"''
     ];
   };
 }
