@@ -1,9 +1,9 @@
-{ config, lib, ... }: lib.mkMerge [
+{ config, lib, options, ... }: lib.mkMerge [
   (lib.mkIf (config.boot.isContainer) {
     services.beszel.agent.environmentFile = "/binds/beszel_token";
   })
 
-  (lib.mkIf (!config.boot.isContainer) {
+  (lib.mkIf (!config.boot.isContainer) (lib.optionalAttrs (options ? age) {
     age.secrets."beszel_token".file = ../../secrets/beszel_token.age;
     services.beszel.agent.environmentFile = config.age.secrets."beszel_token".path;
 
@@ -16,7 +16,7 @@
     });
 
     services.beszel.agent.smartmon.enable = true;
-  })
+  }))
 
   {
     services.beszel.agent = {
