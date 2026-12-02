@@ -49,8 +49,10 @@
         server = {
           http_addr = ip.client4;
           http_port = ports.grafana;
+          domain = fqdns.metrics;
           enable_gzip = true;
         };
+        auth.anonymous.enabled = true;
         security.secret_key = "$__env{GRAFANA_KEY}";
         analytics.reporting_enabled = false;
       };
