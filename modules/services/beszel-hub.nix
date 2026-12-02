@@ -1,4 +1,4 @@
-{ config, lib, ... }: let
+{ config, lib, pkgs, ... }: let
   fqdn = "health.lava.moe";
   port = 8090;
 in {
@@ -27,8 +27,8 @@ in {
       "id_ed25519.pub:${../../res/beszel_ed25519.pub}"
     ];
     ExecStartPre = lib.mkBefore [
-      ''/usr/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519" "$STATE_DIRECTORY/beszel_data/id_ed25519"''
-      ''/usr/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519.pub" "$STATE_DIRECTORY/beszel_data/id_ed25519.pub"''
+      ''${pkgs.coreutils}/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519" "$STATE_DIRECTORY/beszel_data/id_ed25519"''
+      ''${pkgs.coreutils}/bin/ln -sf "$CREDENTIALS_DIRECTORY/id_ed25519.pub" "$STATE_DIRECTORY/beszel_data/id_ed25519.pub"''
     ];
   };
 }
