@@ -3,6 +3,8 @@
   port = 8090;
 in {
   age.secrets."beszel_ed25519".file = ../../secrets/beszel_ed25519.age;
+  me.binds."${config.age.secrets."beszel_ed25519".path}" = "${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519";
+  me.binds."${../../res/beszel_ed25519.pub}" = "${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub";
 
   services.nginx.virtualHosts."${fqdn}" = {
     useACMEHost = "lava.moe";
@@ -20,9 +22,4 @@ in {
       # HEARTBEAT_URL = "";
     };
   };
-
-  systemd.services.beszel-hub.serviceConfig.BindReadOnlyPaths = [
-    "${config.age.secrets."beszel_ed25519".path}:${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519"
-    "${../../res/beszel_ed25519.pub}:${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub"
-  ];
 }
