@@ -18,6 +18,7 @@ in {
   options = ./options.nix;
   services = mkAttrsFromPaths [
     ./services/banksia.nix
+    ./services/beszel-hub.nix
     ./services/jellyfin.nix
     ./services/nginx.nix
     ./services/postgres.nix
