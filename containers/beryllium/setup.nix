@@ -8,6 +8,7 @@ in {
   fqdns = {
     name = "qtnet.work";
     server = "beryllium.qtnet.work";
+    metrics = "metrics.qtnet.work";
     livekit = "livekit.qtnet.work";
     mautrixProxy = "md-proxy.qtnet.work";
   };
@@ -33,5 +34,8 @@ in {
     livekitEnd = 50167;
 
     mautrixDiscord = 29334;
+
+    grafana = 3001;
+    vicmetrics = 9428;
   };
 }
