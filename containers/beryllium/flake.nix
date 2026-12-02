@@ -15,11 +15,19 @@
 
       continuwuity = import ./continuwuity.nix setup;
       livekit = import ./livekit.nix setup;
+      metrics = import ./metrics.nix setup;
       mautrix-discord = import ./mautrix-discord.nix setup;
 
       inherit (setup) ip name;
     in {
       age.secrets.mautrix_discord_env.file = ../../secrets/mautrix_discord_env.age;
+
+      imports = [
+        continuwuity.host
+        livekit.host
+        metrics.host
+        mautrix-discord.host
+      ];
 
       networking.nat = {
         enable = true;
@@ -41,6 +49,7 @@
           ./configuration.nix
           continuwuity.guest
           livekit.guest
+          metrics.guest
           mautrix-discord.guest
         ]; };
         specialArgs = { inherit inputs; };
