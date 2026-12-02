@@ -26,6 +26,7 @@
     security
     tailscale
 
+    modules.services.beszel-agent
     modules.services.nginx
     modules.services.syncthing
 
