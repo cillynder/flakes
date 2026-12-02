@@ -1,10 +1,10 @@
 { fqdns, ip, ports, ... }: {
   host = { ... }: {
     services.nginx.virtualHosts."${fqdns.server}" = {
-      locations."= /_continuwuity/metrics".extraConfig = "return 403";
+      locations."= /_continuwuity/metrics".extraConfig = "return 403;";
     };
     services.nginx.virtualHosts."${fqdns.name}" = {
-      locations."= /_continuwuity/metrics".extraConfig = "return 403";
+      locations."= /_continuwuity/metrics".extraConfig = "return 403;";
     };
 
     services.nginx.virtualHosts."${fqdns.metrics}" = {
