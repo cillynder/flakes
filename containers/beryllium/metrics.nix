@@ -21,7 +21,7 @@
   guest = { config, inputs, pkgs, ... }: let
     secret = "pm_" + (builtins.hashString "sha256" (
       "this secret... it's too insecure, isn't it?" +
-      inputs.self.rev
+      inputs.continuwuity.rev
     ));
   in {
     networking.firewall.allowedTCPPorts = [ ports.grafana ];
