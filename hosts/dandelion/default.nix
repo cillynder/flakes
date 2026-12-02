@@ -14,7 +14,6 @@
     home-manager
 
     base
-    beszel-hub
     docker
     kernel
     nix-stable
@@ -24,6 +23,7 @@
     wireguard
 
     modules.services.banksia
+    modules.services.beszel-hub
     modules.services.nginx
     modules.services.searxng
     modules.services.unbound
