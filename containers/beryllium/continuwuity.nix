@@ -1,47 +1,73 @@
-{ pkgs, inputs, addresses, ports, fqdns, ... }: {
-  networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
-
-  services.matrix-continuwuity = {
-    enable = true;
-    package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    settings.global = {
-      address = addresses;
-      port = [ ports.continuwuity ];
-      max_request_size = 500 * 1024 * 1024;
-      server_name = fqdns.name;
-      allow_registration = true;
-      allow_outgoing_presence = true;
-      allow_sticky_events = true;
-      auto_join_rooms = [ "#announce:${fqdns.name}" ];
-      url_preview_domain_explicit_allowlist = [ "*" ];
-      url_preview_allow_audio_video = true;
-      federation_timeout = 180;
-
-      well_known = {
-        client = "https://${fqdns.server}";
-        server = "${fqdns.server}:443";
-        support_email = "qtnet@lava.moe";
-        support_mxid = "@cilly:${fqdns.name}";
-        support_pgp_key = "openpgp4fpr:059F098EBF0E9A13E10A46BF6500251E087653C9";
+{ ports, fqdns, ip, ... }: {
+  host = { ... }: {
+    services.nginx.virtualHosts."${fqdns.server}" = {
+      useACMEHost = "qtnet.work";
+      forceSSL = true;
+      locations."/".extraConfig = "return 302 'https://qtnet.work';";
+      locations."/.well-known/matrix".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+      locations."/_matrix" = {
+        proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+        extraConfig = ''
+          client_max_body_size 500M;
+        '';
       };
+      locations."/_conduwuit".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+      locations."/_continuwuity".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+    };
 
-      matrix_rtc = {
-        foci = [{
-          type = "livekit";
-          livekit_service_url = "https://${fqdns.livekit}";
-        }];
-      };
+    services.nginx.virtualHosts."${fqdns.name}" = {
+      useACMEHost = "qtnet.work";
+      forceSSL = true;
+      locations."/_continuwuity".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+      locations."/.well-known/matrix".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+    };
+  };
 
-      experiments = {
-        msc3814 = true;  # MSC3814: Dehydrated devices with SSSS
-        msc4155 = false; # MSC4155: Invite filtering | no sable support yet
-        msc4174 = true;  # MSC4174: Web push
-        msc4406 = false; # MSC4406: `M_SENDER_IGNORED` error code | no sable support yet
-        msc4484 = false; # MSC4484: Server Administration OAuth Scope
-        msc4494 = false; # MSC4494: Membership-based invite blocking | no sable support yet
-        msc4495 = true;  # MSC4495: Selective Presence
-        msc4556 = true;  # MSC4556: Notary request limits
-        msc4560 = true;  # MSC4560: Stripped state requests over federation
+  guest = { pkgs, inputs, ... }: {
+    networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
+
+    services.matrix-continuwuity = {
+      enable = true;
+      package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      settings.global = {
+        address = ip.addresses;
+        port = [ ports.continuwuity ];
+        max_request_size = 500 * 1024 * 1024;
+        server_name = fqdns.name;
+        allow_registration = true;
+        allow_outgoing_presence = true;
+        allow_sticky_events = true;
+        auto_join_rooms = [ "#announce:${fqdns.name}" ];
+        url_preview_domain_explicit_allowlist = [ "*" ];
+        url_preview_allow_audio_video = true;
+        federation_timeout = 180;
+
+        well_known = {
+          client = "https://${fqdns.server}";
+          server = "${fqdns.server}:443";
+          support_email = "qtnet@lava.moe";
+          support_mxid = "@cilly:${fqdns.name}";
+          support_pgp_key = "openpgp4fpr:059F098EBF0E9A13E10A46BF6500251E087653C9";
+        };
+
+        matrix_rtc = {
+          foci = [{
+            type = "livekit";
+            livekit_service_url = "https://${fqdns.livekit}";
+          }];
+        };
+
+        experiments = {
+          msc3814 = true;  # MSC3814: Dehydrated devices with SSSS
+          msc4155 = false; # MSC4155: Invite filtering | no sable support yet
+          msc4174 = true;  # MSC4174: Web push
+          msc4406 = false; # MSC4406: `M_SENDER_IGNORED` error code | no sable support yet
+          msc4484 = false; # MSC4484: Server Administration OAuth Scope
+          msc4494 = false; # MSC4494: Membership-based invite blocking | no sable support yet
+          msc4495 = true;  # MSC4495: Selective Presence
+          msc4556 = true;  # MSC4556: Notary request limits
+          msc4560 = true;  # MSC4560: Stripped state requests over federation
+        };
       };
     };
   };
