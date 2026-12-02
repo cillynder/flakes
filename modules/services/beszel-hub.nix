@@ -10,8 +10,8 @@ in {
   };
 
   systemd.tmpfiles.rules = [
-    "L+ ${config.services.beszel.hub.dataDir}/id_ed25519 - - - - ${config.age.secrets."beszel_ed25519".path}"
-    "L+ ${config.services.beszel.hub.dataDir}/id_ed25519.pub - - - - ${../../res/beszel_ed25519.pub}"
+    "L+ ${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519 - - - - ${config.age.secrets."beszel_ed25519".path}"
+    "L+ ${config.services.beszel.hub.dataDir}/beszel_data/id_ed25519.pub - - - - ${../../res/beszel_ed25519.pub}"
   ];
 
   services.nginx.virtualHosts."${fqdn}" = {
