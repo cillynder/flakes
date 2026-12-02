@@ -40,6 +40,7 @@
       prometheus_metrics_token = secret;
     };
 
+    systemd.services.grafana.serviceConfig.EnvironmentFile = "/binds/grafana_key";
     services.grafana = {
       enable = true;
       settings = {
@@ -48,7 +49,7 @@
           http_port = ports.grafana;
           enable_gzip = true;
         };
-        security.secret_key = "$__file{/binds/grafana_key}";
+        security.secret_key = "$__env{GRAFANA_KEY}";
         analytics.reporting_enabled = false;
       };
 
