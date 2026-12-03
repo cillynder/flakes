@@ -19,6 +19,7 @@
     in {
       age.secrets.grafana_key.file = ../../secrets/grafana_key.age;
       age.secrets.mautrix_discord_env.file = ../../secrets/mautrix_discord_env.age;
+      age.secrets.rclone_beryllium.file = ../../secrets/rclone_beryllium.age;
 
       imports = [
         continuwuity.host
@@ -33,7 +34,7 @@
         internalInterfaces = [ "ve-${name}" ];
       };
 
-      systemd.tmpfiles.rules = [ "d /persist/containers/${name} 755 root users" ];
+      systemd.tmpfiles.rules = [ "d /persist/containers/${name} 700 root root" ];
       me.beszel.containers = [ name ];
       containers.${name} = {
         autoStart = true;
@@ -57,6 +58,12 @@
           hostPath = "/persist/containers/${name}";
           mountPoint = "/persist";
           isReadOnly = false;
+        };
+
+        bindMounts."rclone_beryllium" = {
+          hostPath = config.age.secrets.rclone_beryllium.path;
+          mountPoint = "/binds/rclone_beryllium";
+          isReadOnly = true;
         };
 
         bindMounts."grafana_key" = {

@@ -1,7 +1,5 @@
 { ports, fqdns, ip, ... }: {
-  host = { config, pkgs, ... }: let
-    cacheDir = "/persist/bucket_cache";
-  in {
+  host = { ... }: {
     services.nginx.virtualHosts."${fqdns.server}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
@@ -23,38 +21,12 @@
       locations."/_continuwuity".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
       locations."/.well-known/matrix".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
     };
-
-    environment.systemPackages = [ pkgs.rclone ];
-    age.secrets.rclone_beryllium.file = ../../secrets/rclone_beryllium.age;
-    systemd.tmpfiles.rules = [
-      # "d ${cacheDir} 700 ${uid} ${gid}"
-      "d ${cacheDir} 700 - -"
-      "h ${cacheDir} - - - - +C"
-    ];
-
-    # TODO: hardcoded?
-    fileSystems."/persist/containers/beryllium/continuwuity/media" = {
-      device = "b2:qtnetwork-media/";
-      fsType = "rclone";
-      options = [
-        "rw"
-        "nodev"
-        "_netdev"
-        "nofail"
-        "allow_other"
-        "args2env"
-        "config=${config.age.secrets.rclone_beryllium.path}"
-        "vfs_cache_mode=full"
-        "vfs_cache_max_size=25G"
-        "vfs_cache_min_free_space=15G"
-        "vfs_refresh"
-        "cache_dir=${cacheDir}"
-        "no_modtime"
-      ];
-    };
   };
 
-  guest = { pkgs, inputs, ... }: {
+  guest = { pkgs, inputs, ... }:
+  let
+    cacheDir = "/persist/bucket_cache";
+  in {
     networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
 
     services.matrix-continuwuity = {
@@ -100,6 +72,40 @@
           msc4560 = true;  # MSC4560: Stripped state requests over federation
         };
       };
+    };
+
+    # media mounts
+    environment.systemPackages = [ pkgs.rclone ];
+    systemd.tmpfiles.rules = [
+      "d ${cacheDir} 700 - -"
+      "h ${cacheDir} - - - - +C"
+    ];
+
+    # TODO: hardcoded?
+    fileSystems."/binds/b2_media" = {
+      device = "b2:qtnetwork-media/";
+      fsType = "rclone";
+      options = [
+        "rw"
+        "nodev"
+        "_netdev"
+        "nofail"
+        "allow_other"
+        "args2env"
+        "config=/binds/rclone_beryllium"
+        "vfs_cache_mode=full"
+        "vfs_cache_max_size=25G"
+        "vfs_cache_min_free_space=15G"
+        "vfs_refresh"
+        "cache_dir=${cacheDir}"
+        "no_modtime"
+      ];
+    };
+
+    fileSystems."/var/lib/private/continuwuity/media" = {
+      device = "/binds/b2_media";
+      fsType = "none";
+      options = [ "bind" ];
     };
   };
 }
