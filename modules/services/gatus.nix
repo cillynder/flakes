@@ -12,7 +12,7 @@ in {
   };
   services.gatus = {
     enable = true;
-    settingsFile = jsonFormat.generate "config.yaml" {
+    configFile = jsonFormat.generate "config.yaml" {
       storage = {
         type = "sqlite";
         path = "data.db";
