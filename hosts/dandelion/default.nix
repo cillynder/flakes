@@ -42,6 +42,7 @@
     ./networking.nix
     ./niks3.nix
     ./nginx.nix
+    ./rclone.nix
     ./restic.nix
 
     ../../users/hana
