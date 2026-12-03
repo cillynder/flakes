@@ -1,7 +1,9 @@
-{ ... }:
+{ pkgs, ... }:
 let
   fqdn = "status.lava.moe";
   port = 39847;
+
+  jsonFormat = pkgs.formats.json {};
 in {
   services.nginx.virtualHosts."${fqdn}" = {
     useACMEHost = "lava.moe";
@@ -10,7 +12,7 @@ in {
   };
   services.gatus = {
     enable = true;
-    settings = {
+    settingsFile = jsonFormat.generate "config.yaml" {
       storage = {
         type = "sqlite";
         path = "data.db";
