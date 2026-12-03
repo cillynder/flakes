@@ -57,7 +57,7 @@
   guest = { pkgs, inputs, ... }: {
     networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
 
-    fileSystems."/persist/continuwuity/media" = {
+    fileSystems."/var/lib/private/continuwuity/media" = {
       device = "/persist/b2_media";
       fsType = "none";
       options = [ "bind" ];
