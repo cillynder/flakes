@@ -1,5 +1,7 @@
 { ports, fqdns, ip, ... }: {
-  host = { ... }: {
+  host = { config, pkgs, ... }: let
+    cacheDir = "/persist/bucket_cache";
+  in {
     services.nginx.virtualHosts."${fqdns.server}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
@@ -20,6 +22,35 @@
       forceSSL = true;
       locations."/_continuwuity".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
       locations."/.well-known/matrix".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
+    };
+
+    environment.systemPackages = [ pkgs.rclone ];
+    age.secrets.rclone_beryllium.file = ../../secrets/rclone_beryllium.age;
+    systemd.tmpfiles.rules = [
+      # "d ${cacheDir} 700 ${uid} ${gid}"
+      "d ${cacheDir} 700 - -"
+      "h ${cacheDir} - - - - +C"
+    ];
+
+    # TODO: hardcoded?
+    fileSystems."/persist/containers/beryllium/continuwuity/media_test" = {
+      device = "b2:qtnetwork-media/";
+      fsType = "rclone";
+      options = [
+        "rw"
+        "nodev"
+        "_netdev"
+        "nofail"
+        "allow_other"
+        "args2env"
+        "config=${config.age.secrets.rclone_beryllium.file}"
+        "vfs_cache_mode=full"
+        "vfs_cache_max_size=25G"
+        "vfs_cache_min_free_space=15G"
+        "vfs_refresh"
+        "cache_dir=${cacheDir}"
+        "no_modtime"
+      ];
     };
   };
 
