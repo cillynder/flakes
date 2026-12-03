@@ -21,6 +21,7 @@
       Persistent = true;
     };
     pruneOpts = [
+      "--host ${config.networking.hostName}"
       "--keep-last 8"
       "--keep-daily 7"
       "--keep-weekly 5"
