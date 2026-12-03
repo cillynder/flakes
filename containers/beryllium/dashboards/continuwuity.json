@@ -3105,7 +3105,7 @@
         "name": "datasource",
         "label": "Data source",
         "type": "datasource",
-        "query": "prometheus",
+        "query": "victoriametrics-metrics-datasource",
         "current": {},
         "hide": 0,
         "refresh": 1,
