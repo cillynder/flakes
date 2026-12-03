@@ -54,15 +54,21 @@
     };
   };
 
-  guest = { pkgs, inputs, ... }: {
+  guest = { lib, pkgs, inputs, ... }: {
     networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
 
-    fileSystems."/var/lib/private/continuwuity/media" = {
+    fileSystems."/var/lib/continuwuity" = {
+      device = "/persist/continuwuity";
+      fsType = "none";
+      options = [ "bind" ];
+    };
+    fileSystems."/var/lib/continuwuity/media" = {
       device = "/persist/b2_media";
       fsType = "none";
       options = [ "bind" ];
     };
 
+    systemd.services.continuwuity.serviceConfig.DynamicUser = lib.mkForce false;
     services.matrix-continuwuity = {
       enable = true;
       package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
