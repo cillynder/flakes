@@ -15,7 +15,7 @@ in {
     configFile = jsonFormat.generate "config.yaml" {
       storage = {
         type = "sqlite";
-        path = "data.db";
+        path = "/var/lib/gatus/data.db";
       };
       web.port = port;
       endpoints = [
