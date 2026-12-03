@@ -137,7 +137,7 @@ in {
           # extra-labels = [ "local" "home" ];
           conditions = [
             "[STATUS] == 200"
-            "[BODY].res == ."
+            "[BODY] == ."
           ];
         }
         {
@@ -147,7 +147,7 @@ in {
           # extra-labels = [ "local" "home" ];
           conditions = [
             "[STATUS] == 200"
-            "[BODY].res == OK"
+            "[BODY] == OK"
           ];
         }
       ];
