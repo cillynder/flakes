@@ -33,7 +33,7 @@
     ];
 
     # TODO: hardcoded?
-    fileSystems."/persist/containers/beryllium/continuwuity/media" = {
+    fileSystems."/persist/containers/beryllium/b2_media" = {
       device = "b2:qtnetwork-media/";
       fsType = "rclone";
       options = [
@@ -56,6 +56,12 @@
 
   guest = { pkgs, inputs, ... }: {
     networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
+
+    fileSystems."/persist/continuwuity/media" = {
+      device = "/persist/b2_media";
+      fsType = "none";
+      options = [ "bind" ];
+    };
 
     services.matrix-continuwuity = {
       enable = true;
