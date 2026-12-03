@@ -111,6 +111,16 @@ in {
         }
 
         {
+          name = "transmission (amethyst)";
+          url = "https://amethyst.lava.moe/transmission/web/";
+          group = "local:home";
+          # extra-labels = [ "local" "home" ];
+          conditions = [
+            "[STATUS] == 200"
+            "len([BODY]) > 0"
+          ];
+        }
+        {
           name = "home-assistant (meadow)";
           url = "https://home.lava.moe/manifest.json";
           group = "local:home";
