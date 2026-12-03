@@ -20,17 +20,6 @@ in {
       web.port = port;
       endpoints = [
         {
-          name = "matrix (beryllium)";
-          url = "https://beryllium.qtnet.work/_matrix/federation/v1/version";
-          group = "public";
-          # TODO: https://github.com/TwiN/gatus/pull/1924
-          # extra-labels = [ "public" ];
-          conditions = [
-            "[STATUS] == 200"
-            "has([BODY].server) == true"
-          ];
-        }
-        {
           name = "forgejo (citrine)";
           url = "https://lab.lava.moe/api/healthz";
           group = "public";
@@ -68,6 +57,45 @@ in {
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
+          ];
+        }
+
+        {
+          name = "continuwuity";
+          url = "https://beryllium.qtnet.work/_matrix/federation/v1/version";
+          group = "public:matrix (beryllium)";
+          # TODO: https://github.com/TwiN/gatus/pull/1924
+          # extra-labels = [ "public" ];
+          conditions = [
+            "[STATUS] == 200"
+            "has([BODY].server) == true"
+          ];
+        }
+        {
+          name = "livekit";
+          url = "https://livekit.qtnet.work";
+          group = "public:matrix (beryllium)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY] == OK"
+          ];
+        }
+        {
+          name = "grafana";
+          url = "https://metrics.qtnet.work/api/health";
+          group = "public:matrix (beryllium)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY].database == ok"
+          ];
+        }
+        {
+          name = "mautrix-discord";
+          url = "https://md-proxy.qtnet.work/_matrix/mau/ready";
+          group = "public:matrix (beryllium)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY] == {}"
           ];
         }
 
