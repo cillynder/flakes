@@ -20,6 +20,7 @@ in {
     ./services/banksia.nix
     ./services/beszel-agent.nix
     ./services/beszel-hub.nix
+    ./services/gatus.nix
     ./services/jellyfin.nix
     ./services/nginx.nix
     ./services/postgres.nix

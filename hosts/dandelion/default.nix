@@ -25,6 +25,7 @@
     modules.services.banksia
     modules.services.beszel-agent
     modules.services.beszel-hub
+    modules.services.gatus
     modules.services.nginx
     modules.services.searxng
     modules.services.unbound
