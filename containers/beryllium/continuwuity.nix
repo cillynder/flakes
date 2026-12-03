@@ -43,7 +43,7 @@
         "nofail"
         "allow_other"
         "args2env"
-        "config=${config.age.secrets.rclone_beryllium.file}"
+        "config=${config.age.secrets.rclone_beryllium.path}"
         "vfs_cache_mode=full"
         "vfs_cache_max_size=25G"
         "vfs_cache_min_free_space=15G"
