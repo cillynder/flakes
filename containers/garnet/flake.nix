@@ -41,6 +41,9 @@
           proxyPass = "http://${client4}:9200";
           proxyWebsockets = true;
         };
+        locations."/healthz" = {
+          proxyPass = "http://${client4}:9194";
+        };
         extraConfig = ''
           proxy_read_timeout 3600s;
           proxy_send_timeout 3600s;

@@ -15,7 +15,7 @@
     100.67.2.1 cloud.lava.moe
   '';
 
-  networking.firewall.allowedTCPPorts = [ 9200 ];
+  networking.firewall.allowedTCPPorts = [ 9194 9200 ];
   networking.firewall.allowedUDPPorts = [ 9200 ];
 
   environment.etc."opencloud-admin-pass".text = ''
@@ -29,6 +29,7 @@
     port = 9200;
     environment = {
       PROXY_TLS = "false";
+      SETTINGS_DEBUG_ADDR = "10.30.7.2:9194";
       IDP_ACCESS_TOKEN_EXPIRATION = "2592000";
       IDP_ID_TOKEN_EXPIRATION = "2592000";
     };
