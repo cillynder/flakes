@@ -27,7 +27,7 @@ in {
           # extra-labels = [ "public" ];
           conditions = [
             "[STATUS] == 200"
-            "has([BODY].server)"
+            "has([BODY].server) == true"
           ];
         }
         {
@@ -57,7 +57,7 @@ in {
           # extra-labels = [ "public" ];
           conditions = [
             "[STATUS] == 200"
-            "has([BODY].objects)"
+            "has([BODY].objects) == true"
           ];
         }
         {
@@ -117,7 +117,7 @@ in {
           # extra-labels = [ "local" "home" ];
           conditions = [
             "[STATUS] == 200"
-            "has([BODY].name)"
+            "has([BODY].name) == true"
           ];
         }
         {
