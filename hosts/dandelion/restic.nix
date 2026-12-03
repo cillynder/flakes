@@ -27,7 +27,7 @@
     };
     pruneOpts = [
       "--host ${config.networking.hostName}"
-      "--keep-last 8"
+      "--keep-last 36"
       "--keep-daily 7"
       "--keep-weekly 5"
       "--keep-monthly 12"
