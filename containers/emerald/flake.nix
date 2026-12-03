@@ -19,10 +19,11 @@
 
     modules = [
       ./configuration.nix
-      {
-        networking.useHostResolvConf = false;
-        networking.nameservers = [ host ];
-      }
+      # TODO: check if host resolv conf is usable
+      # {
+      #   networking.useHostResolvConf = false;
+      #   networking.nameservers = [ host ];
+      # }
     ];
   in {
     nixosConfigurations.container = nixpkgs.lib.nixosSystem {
