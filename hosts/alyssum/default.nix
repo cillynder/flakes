@@ -30,6 +30,7 @@
     modules.services.nginx
     modules.services.syncthing
 
+    inputs.c-amethyst.nixosModule
     inputs.c-emerald.nixosModule
     inputs.c-garnet.nixosModule
 

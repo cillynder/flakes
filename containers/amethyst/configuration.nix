@@ -1,4 +1,6 @@
-{ lib, pkgs, ... }: {
+{ lib, pkgs, ... }: let
+  peerPort = 56709;
+in {
   system.stateVersion = "23.11";
   systemd.tmpfiles.rules = [
     "d /persist/transmission 755 transmission transmission"
@@ -28,7 +30,8 @@
     PrivateUsers = lib.mkForce false;
   };
 
-  networking.firewall.allowedTCPPorts = [ 9091 ];
+  networking.firewall.allowedTCPPorts = [ 9091 peerPort ];
+  networking.firewall.allowedUDPPorts = [ 9091 peerPort ];
   services.transmission = {
     enable = true;
     package = pkgs.transmission_4;
@@ -36,6 +39,7 @@
     openFirewall = true;
     home = "/persist/transmission";
     settings = {
+      peer-port = peerPort;
       ratio-limit-enabled = true;
       rpc-bind-address = "0.0.0.0";
       rpc-enabled = true;
