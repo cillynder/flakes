@@ -33,7 +33,7 @@
     ];
 
     # TODO: hardcoded?
-    fileSystems."/persist/containers/beryllium/continuwuity/media_test" = {
+    fileSystems."/persist/containers/beryllium/continuwuity/media" = {
       device = "b2:qtnetwork-media/";
       fsType = "rclone";
       options = [
