@@ -21,6 +21,7 @@ in {
     ./services/beszel-agent.nix
     ./services/beszel-hub.nix
     ./services/gatus.nix
+    ./services/grafana.nix
     ./services/jellyfin.nix
     ./services/nginx.nix
     ./services/postgres.nix
