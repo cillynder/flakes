@@ -66,7 +66,7 @@
     systemd.services.continuwuity.serviceConfig.DynamicUser = lib.mkForce false;
     services.matrix-continuwuity = {
       enable = true;
-      package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
       settings.global = {
         address = ip.addresses;
         port = [ ports.continuwuity ];

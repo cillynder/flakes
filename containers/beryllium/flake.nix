@@ -11,9 +11,9 @@
       setup = import ./setup.nix;
 
       continuwuity = import ./continuwuity.nix setup;
-      livekit = import ./livekit.nix setup;
-      metrics = import ./metrics.nix setup;
-      mautrix-discord = import ./mautrix-discord.nix setup;
+      # livekit = import ./livekit.nix setup;
+      # metrics = import ./metrics.nix setup;
+      # mautrix-discord = import ./mautrix-discord.nix setup;
 
       inherit (setup) ip name;
     in {
@@ -22,9 +22,9 @@
 
       imports = [
         continuwuity.host
-        livekit.host
-        metrics.host
-        mautrix-discord.host
+        # livekit.host
+        # metrics.host
+        # mautrix-discord.host
       ];
 
       networking.nat = {
@@ -47,9 +47,9 @@
         config = { imports = [
           ./base.nix
           continuwuity.guest
-          livekit.guest
-          metrics.guest
-          mautrix-discord.guest
+          # livekit.guest
+          # metrics.guest
+          # mautrix-discord.guest
         ]; };
         specialArgs = { inherit inputs; };
 

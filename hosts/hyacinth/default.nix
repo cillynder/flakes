@@ -35,6 +35,8 @@
 
     inputs.vscode-server.nixosModules.default
 
+    inputs.c-beryllium.nixosModule
+
     ./filesystem.nix
     ./kernel.nix
     ./networking.nix

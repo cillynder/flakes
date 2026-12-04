@@ -1,13 +1,13 @@
 let
-  subnetId = "2";
+  subnetId = "42";
   subnet6 = x: "fd0d:1::${subnetId}:${toString x}";
   subnet4 = x: "10.30.${subnetId}.${toString x}";
 in {
   name = "beryllium";
 
   fqdns = {
-    name = "qtnet.work";
-    server = "beryllium.qtnet.work";
+    name = "staging.qtnet.work";
+    server = "beryllium-staging.qtnet.work";
     metrics = "metrics.qtnet.work";
     livekit = "livekit.qtnet.work";
     mautrixProxy = "md-proxy.qtnet.work";
