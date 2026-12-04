@@ -63,6 +63,8 @@
       options = [ "rbind" ];
     };
 
+    systemd.tmpfiles.rules = [ "d /var/lib/continuwuity/media 100 continuwuity continuwuity" ];
+
     systemd.services.continuwuity.serviceConfig.DynamicUser = lib.mkForce false;
     services.matrix-continuwuity = {
       enable = true;
