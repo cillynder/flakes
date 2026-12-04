@@ -60,7 +60,7 @@
     fileSystems."/var/lib/continuwuity" = {
       device = "/persist/continuwuity";
       fsType = "none";
-      options = [ "bind" ];
+      options = [ "rbind" ];
     };
 
     systemd.services.continuwuity.serviceConfig.DynamicUser = lib.mkForce false;
