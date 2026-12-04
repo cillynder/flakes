@@ -17,6 +17,7 @@
     paths = ["/dandelion/containers"];
     exclude = [
       "/dandelion/containers/beryllium/continuwuity/media"
+      "/dandelion/containers/beryllium/continuwuity/media_mount"
       "/dandelion/containers/fluorite/downloads"
       "/dandelion/containers/fluorite/incomplete"
       "/dandelion/containers/fluorite/slskd/downloads"
