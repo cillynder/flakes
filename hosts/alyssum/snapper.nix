@@ -2,7 +2,7 @@
   services.snapper = {
     cleanupInterval = "1h";
     persistentTimer = true;
-    snapshotInterval = "*-*-* *:00,30:00";
+    snapshotInterval = "*-*-* 07-23:00,20,40:00";
     configs.home = {
       FSTYPE = "btrfs";
       SUBVOLUME = "/flower";
