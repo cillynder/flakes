@@ -23,7 +23,7 @@
       "/dandelion/containers/fluorite/slskd/downloads"
     ];
     timerConfig = {
-      OnCalendar = "hourly";
+      OnCalendar = "*-*-* *:50:00";
       Persistent = true;
     };
     pruneOpts = [

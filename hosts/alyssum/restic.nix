@@ -17,7 +17,7 @@
     ++ builtins.filter (x: lib.strings.hasPrefix "/flower" x) (builtins.attrNames config.me.binds);
     timerConfig = {
       # every 6 hours
-      OnCalendar = "*-*-* 00,06,12,18:00:00";
+      OnCalendar = "*-*-* 00,06,12,18:10:00";
       Persistent = true;
     };
     pruneOpts = [
