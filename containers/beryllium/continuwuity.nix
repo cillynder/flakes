@@ -60,7 +60,7 @@
         "poll_interval=0"
         "rc"
         "rc_enable_metrics"
-        "rc_addr=${ip.client4}:${ports.rcrc}"
+        "rc_addr=${ip.client4}:${toString ports.rcrc}"
         "no_modtime"
       ];
     };
