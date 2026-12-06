@@ -127,7 +127,7 @@
             metrics_path = "/metrics";
             static_configs = [
               {
-                targets = [ "http://${ip.client4}:${toString ports.rcrc}" ];
+                targets = [ "http://${ip.host4}:${toString ports.rcrc}" ];
               }
             ];
           }
