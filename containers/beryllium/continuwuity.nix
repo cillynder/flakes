@@ -1,7 +1,9 @@
-{ ports, fqdns, ip, ... }: {
+{ name, ports, fqdns, ip, ... }: {
   host = { config, pkgs, ... }: let
     cacheDir = "/persist/bucket_cache";
   in {
+    networking.firewall.interfaces."ve-${name}".allowedTCPPorts = [ ports.rcrc ];
+
     services.nginx.virtualHosts."${fqdns.server}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
