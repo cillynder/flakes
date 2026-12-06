@@ -121,6 +121,16 @@
               }
             ];
           }
+          {
+            job_name = "rclone";
+            scheme = "http";
+            metrics_path = "/metrics";
+            static_configs = [
+              {
+                targets = [ "http://${ip.client4}:${toString ports.rcrc}" ];
+              }
+            ];
+          }
         ];
       };
     };
