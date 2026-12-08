@@ -43,6 +43,14 @@ in {
       enableACME = false;
       forceSSL = true;
     };
+
+    oidc.providers.github = {
+      issuer = "https://token.actions.githubusercontent.com";
+      audience = "https://store.lava.moe";
+      boundClaims = {
+        repository_owner = [ "cillynder" ];
+      };
+    };
   };
 
   services.nginx.proxyCachePath."niks3cache" = {
