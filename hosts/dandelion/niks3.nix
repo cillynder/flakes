@@ -43,6 +43,14 @@ in {
       enableACME = false;
       forceSSL = true;
     };
+
+    oidc.providers.github = {
+      issuer = "https://token.actions.githubusercontent.com";
+      audience = "https://store.lava.moe";
+      boundClaims = {
+        repository_owner = [ "cillynder" ];
+      };
+    };
   };
 
   services.nginx.proxyCachePath."niks3cache" = {
@@ -55,7 +63,6 @@ in {
 
   services.nginx.virtualHosts."store.lava.moe" = {
     useACMEHost = "lava.moe";
-    listenAddresses = [ "100.67.1.1" ];
     locations."/".extraConfig = ''
       proxy_redirect https://lstore-nix.s3.us-west-004.backblazeb2.com/ https://store.s3-cf.lava.moe/;
       proxy_redirect https://s3.us-west-004.backblazeb2.com/ https://store.s3-cf.lava.moe/;

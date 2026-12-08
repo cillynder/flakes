@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    name: Build packages
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-latest,    package: .#linux-lava }
+          - { runner: ubuntu-latest,    package: .#neovim }
+          - { runner: ubuntu-latest,    package: .#niri }
+          - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
+    steps:
+      # credits to https://github.com/easimon/maximize-build-space/issues/45
+      - name: Remove unneeded packages to maximise build space
+        shell: bash
+        run: |
+            df -h
+            sudo rm -rf /usr/share/dotnet
+            sudo rm -rf /usr/local/lib/android
+            df -h
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: NixOS/nix-installer-action@main
+      - uses: Mic92/niks3-action@v1
+        with:
+          server-url: https://store.lava.moe
+      - run: nix build -L ${{ matrix.package }}
