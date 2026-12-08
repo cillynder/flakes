@@ -1,7 +1,9 @@
-{ ports, fqdns, ip, ... }: {
+{ name, ports, fqdns, ip, ... }: {
   host = { config, pkgs, ... }: let
     cacheDir = "/persist/bucket_cache";
   in {
+    networking.firewall.interfaces."ve-${name}".allowedTCPPorts = [ ports.rcrc ];
+
     services.nginx.virtualHosts."${fqdns.server}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
@@ -60,7 +62,7 @@
         "poll_interval=0"
         "rc"
         "rc_enable_metrics"
-        "rc_addr=${ip.client4}:${ports.rcrc}"
+        "rc_addr=${ip.host4}:${toString ports.rcrc}"
         "no_modtime"
       ];
     };
