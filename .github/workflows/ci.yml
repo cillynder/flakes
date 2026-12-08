@@ -10,8 +10,15 @@ permissions:
 
 jobs:
   build:
-    name: Build linux-lava for x86_64-linux
-    runs-on: ubuntu-latest
+    name: Build packages
+    runs-on: {{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-latest,    package: .#linux-lava }
+          - { runner: ubuntu-latest,    package: .#neovim }
+          - { runner: ubuntu-latest,    package: .#niri }
+          - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
     steps:
       # credits to https://github.com/easimon/maximize-build-space/issues/45
       - name: Remove unneeded packages to maximise build space
@@ -28,38 +35,4 @@ jobs:
       - uses: Mic92/niks3-action@v1
         with:
           server-url: https://store.lava.moe
-      - run: nix build -L .#linux-lava .#linux-lava.dev .#linux-lava.modules
-
-  build-others:
-    name: Build misc packages for x86_64-linux
-    runs-on: ubuntu-latest
-    steps:
-      # credits to https://github.com/easimon/maximize-build-space/issues/45
-      - name: Remove unneeded packages to maximise build space
-        shell: bash
-        run: |
-            df -h
-            sudo rm -rf /usr/share/dotnet
-            sudo rm -rf /usr/local/lib/android
-            df -h
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: NixOS/nix-installer-action@main
-      - uses: Mic92/niks3-action@v1
-        with:
-          server-url: https://store.lava.moe
-      - run: nix build -L .#niri .#neovim
-
-  build-continuwuity:
-    name: Build continuwuity for aarch64-linux
-    runs-on: ubuntu-26.04-arm
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: NixOS/nix-installer-action@main
-      - uses: Mic92/niks3-action@v1
-        with:
-          server-url: https://store.lava.moe
-      - run: nix build -L ./containers/beryllium#continuwuity
+      - run: nix build -L {{ matrix.package }}
