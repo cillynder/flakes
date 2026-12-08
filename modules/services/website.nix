@@ -16,6 +16,11 @@ in {
       useACMEHost = "lava.moe";
       forceSSL = true;
       root = inputs.website.outPath;
+
+      locations."= /.well-known/matrix/server".extraConfig = ''
+        default_type text/plain;
+        return 410 "peculiar";
+      '';
     };
     "cdn.lava.moe" = {
       useACMEHost = "lava.moe";
