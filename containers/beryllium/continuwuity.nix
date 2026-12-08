@@ -98,6 +98,7 @@
         url_preview_allow_audio_video = true;
         federation_timeout = 180;
         media_startup_check = false;
+        expanded_metrics = true;
 
         well_known = {
           client = "https://${fqdns.server}";
