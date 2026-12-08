@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     name: Build packages
-    runs-on: {{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
         include:
@@ -35,4 +35,4 @@ jobs:
       - uses: Mic92/niks3-action@v1
         with:
           server-url: https://store.lava.moe
-      - run: nix build -L {{ matrix.package }}
+      - run: nix build -L ${{ matrix.package }}
