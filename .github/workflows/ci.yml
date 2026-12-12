@@ -20,14 +20,6 @@ jobs:
           - { runner: ubuntu-latest,    package: .#niri }
           - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
     steps:
-      # credits to https://github.com/easimon/maximize-build-space/issues/45
-      - name: Remove unneeded packages to maximise build space
-        shell: bash
-        run: |
-            df -h
-            sudo rm -rf /usr/share/dotnet
-            sudo rm -rf /usr/local/lib/android
-            df -h
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
