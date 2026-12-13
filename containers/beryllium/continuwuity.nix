@@ -101,6 +101,7 @@
         federation_timeout = 180;
         media_startup_check = false;
         expanded_metrics = true;
+        trusted_servers = [ "continuwuity.org" "matrix.org" "kyu.re" "suicide.diy" ];
 
         well_known = {
           client = "https://${fqdns.server}";
