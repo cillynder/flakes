@@ -7,6 +7,12 @@
     services.nginx.virtualHosts."${fqdns.server}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
+      http3 = true;
+      quic = true;
+      extraConfig = ''
+        add_header_inherit merge;
+        add_header Alt-Svc 'h3=":443"; ma=86400' always;
+      '';
       locations."/".extraConfig = "return 302 'https://qtnet.work';";
       locations."/.well-known/matrix".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
       locations."/_matrix" = {

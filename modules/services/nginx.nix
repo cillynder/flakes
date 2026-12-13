@@ -1,5 +1,6 @@
 { config, ... }: {
   networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedUDPPorts = [ 443 ];
   security.acme = {
     acceptTerms = true;
     defaults = {
