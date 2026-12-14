@@ -23,7 +23,7 @@ jobs:
           - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
           - { runner: ubuntu-26.04-arm, package: .#ncro }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: NixOS/nix-installer-action@main
@@ -44,7 +44,7 @@ jobs:
           - { runner: ubuntu-latest,    system: hyacinth }
           - { runner: ubuntu-26.04-arm, system: dandelion }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: NixOS/nix-installer-action@main
