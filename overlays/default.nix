@@ -7,7 +7,6 @@ builtins.map (path: import path) [
   ./hyprland.nix
   ./jetbrains.nix
   ./material-icons.nix
-  ./openldap.nix
   ./steam.nix
   ./utillinux.nix
   ./wpa-supplicant.nix
