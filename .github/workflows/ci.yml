@@ -57,9 +57,10 @@ jobs:
         with:
           server-url: https://store.lava.moe
       - run: nix build --accept-flake-config .#nixosConfigurations.ci-${{ matrix.system }}.config.system.build.toplevel --log-format internal-json -v 2>&1 | nix run nixpkgs#nix-output-monitor -- --json > /dev/null 2>&1
-      - run: cat $HOME/.local/state/nix-output-monitor/build-reports.csv
+      - run: mv $HOME/.local/state/nix-output-monitor/build-reports.csv report-${{ matrix.system }}.csv
+      - run: cat report-${{ matrix.system }}.csv
       - uses: actions/upload-artifact@v7
         with:
           name: report-${{ matrix.system }}
-          path: ~/.local/state/nix-output-monitor/build-reports.csv
+          path: report-${{ matrix.system }}.csv
           archive: false
