@@ -16,7 +16,7 @@
     base
     docker
     kernel
-    nix-stable
+    nix
     packages
     security
     tailscale
