@@ -101,6 +101,9 @@
       nixosConfigurations."dandelion" = mkSystem nixpkgs "dandelion" "aarch64-linux" [];
       nixosConfigurations."hyacinth" = mkSystem nixpkgs "hyacinth" "x86_64-linux" [];
 
+      packages."aarch64-linux" = {
+        ncro = inputs.ncro.packages.aarch64-linux.ncro;
+      };
       packages."x86_64-linux" =
         let
           pkgs = import nixpkgs rec {
@@ -113,6 +116,7 @@
         {
           inherit (pkgs.me) linux-lava spotify-adblock;
           inherit (pkgs) neovim;
+          ncro = inputs.ncro.packages.aarch64-linux.ncro;
           niri = inputs.niri.packages.x86_64-linux.niri;
           linux-lava-ccache = pkgs.me.linux-lava.override { useCcache = true; };
         };
