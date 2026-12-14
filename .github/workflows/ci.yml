@@ -55,7 +55,7 @@ jobs:
       - uses: Mic92/niks3-action@v1
         with:
           server-url: https://store.lava.moe
-      - run: nix build --accept-flake-config .#nixosConfigurations.${{ matrix.system }}.config.system.build.toplevel --log-format internal-json -v 2>&1 | nix run nixpkgs#nix-output-monitor -- --json 2>&1 > /dev/null
+      - run: nix build --accept-flake-config .#nixosConfigurations.${{ matrix.system }}.config.system.build.toplevel --log-format internal-json -v 2>&1 | nix run nixpkgs#nix-output-monitor -- --json > /dev/null 2>&1
       - run: cat $HOME/.local/state/nix-output-monitor/build-reports.csv
       - uses: actions/upload-artifact@v7
         with:
