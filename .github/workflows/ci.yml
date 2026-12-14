@@ -31,3 +31,24 @@ jobs:
         with:
           server-url: https://store.lava.moe
       - run: nix build --accept-flake-config -L ${{ matrix.package }}
+  build-systems:
+    name: Build systems
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: ubuntu-latest,    system: alyssum }
+          - { runner: ubuntu-latest,    system: anemone }
+          - { runner: ubuntu-latest,    system: hyacinth }
+          - { runner: ubuntu-26.04-arm, system: dandelion }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: NixOS/nix-installer-action@main
+      - uses: Mic92/niks3-action@v1
+        with:
+          server-url: https://store.lava.moe
+      - run: nix build --accept-flake-config .#nixosConfigurations.${{ matrix.system }}.config.system.build.toplevel --log-format internal-json -v 2>&1 | nix run nixpkgs#nom -- --json 2>&1 > /dev/null
+      - run: cat $HOME/.local/state/nix-output-monitor/build-reports.csv

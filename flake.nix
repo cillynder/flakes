@@ -76,9 +76,9 @@
         };
       })] ++ overlays);
 
-      mkSystem =
+      _mkSystem =
         if !(self ? rev) then throw "Dirty git tree detected." else
-        nixpkgs: name: arch: extraModules: nixpkgs.lib.nixosSystem {
+        nixpkgs: name: arch: extraModules: isCi: nixpkgs.lib.nixosSystem {
           system = arch;
           modules = [
             ({
@@ -91,15 +91,25 @@
           specialArgs = {
             inherit inputs;
             modules = import ./modules { lib = nixpkgs.lib; };
-            gcSecrets = builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt/shared.json");
+            gcSecrets = if isCi
+            then builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt/shared.json")
+            else builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt_stub.json");
           };
         };
+
+      mkSystem = nixpkgs: name: arch: extraModules: _mkSystem nixpkgs name arch extraModules false;
+      mkSystemCi = nixpkgs: name: arch: extraModules: _mkSystem nixpkgs name arch extraModules true;
     in
     {
       nixosConfigurations."alyssum" = mkSystem nixpkgs "alyssum" "x86_64-linux" [];
       nixosConfigurations."anemone" = mkSystem nixpkgs "anemone" "x86_64-linux" [];
       nixosConfigurations."dandelion" = mkSystem nixpkgs "dandelion" "aarch64-linux" [];
       nixosConfigurations."hyacinth" = mkSystem nixpkgs "hyacinth" "x86_64-linux" [];
+
+      nixosConfigurations."ci-alyssum" = mkSystemCi nixpkgs "alyssum" "x86_64-linux" [];
+      nixosConfigurations."ci-anemone" = mkSystemCi nixpkgs "anemone" "x86_64-linux" [];
+      nixosConfigurations."ci-dandelion" = mkSystemCi nixpkgs "dandelion" "aarch64-linux" [];
+      nixosConfigurations."ci-hyacinth" = mkSystemCi nixpkgs "hyacinth" "x86_64-linux" [];
 
       packages."aarch64-linux" = {
         ncro = inputs.ncro.packages.aarch64-linux.ncro;
