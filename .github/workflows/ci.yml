@@ -33,6 +33,7 @@ jobs:
       - run: nix build --accept-flake-config -L ${{ matrix.package }}
   build-systems:
     name: Build systems
+    needs: [ build ]
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
