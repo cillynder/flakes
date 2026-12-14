@@ -116,21 +116,18 @@
               type = "victoriametrics-logs-datasource";
               access = "proxy";
               url = "http://${ip.client4}:${toString ports.viclogs}";
-              isDefault = true;
             }
             {
-              name = "Jaeger";
+              name = "Jaeger (VictoriaTraces)";
               type = "jaeger";
               access = "proxy";
               url = "http://${ip.client4}:${toString ports.victraces}/select/jaeger";
-              isDefault = true;
             }
             {
-              name = "Tempo";
+              name = "Tempo (VictoriaTraces)";
               type = "tempo";
               access = "proxy";
               url = "http://${ip.client4}:${toString ports.victraces}/select/tempo";
-              isDefault = true;
             }
           ];
         };
