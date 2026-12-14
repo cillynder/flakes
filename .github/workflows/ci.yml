@@ -23,6 +23,7 @@ jobs:
           - .#ncro
           - .#neovim
           - .#niri
+          - .#wpa_supplicant
         include:
           - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
           - { runner: ubuntu-26.04-arm, package: .#ncro }

@@ -129,6 +129,7 @@
             eww
             hyprland
             neovim
+            wpa_supplicant
             ;
           ncro = inputs.ncro.packages.x86_64-linux.ncro;
           niri = inputs.niri.packages.x86_64-linux.niri;
