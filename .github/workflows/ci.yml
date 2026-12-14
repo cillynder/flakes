@@ -61,5 +61,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: report-${{ matrix.system }}
-          path: $HOME/.local/state/nix-output-monitor/build-reports.csv
+          path: ~/.local/state/nix-output-monitor/build-reports.csv
           archive: false
