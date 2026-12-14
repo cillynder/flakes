@@ -37,6 +37,7 @@ in {
 
     grafana = 3001;
     vicmetrics = 9428;
+    vicmetrics_grpc = 4317;
     rcrc = 3310;
   };
 }

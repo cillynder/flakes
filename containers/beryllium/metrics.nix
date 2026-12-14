@@ -40,6 +40,11 @@
     services.matrix-continuwuity.settings.global = {
       allow_prometheus_metrics = true;
       prometheus_metrics_token = secret;
+      allow_otlp = true;
+    };
+    services.matrix-continuwuity.extraEnvironment = {
+      OTEL_EXPORTER_OTLP_ENDPOINT = "http://${ip.client4}:${toString ports.vicmetrics_grpc}";
+      OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
     };
 
     systemd.services.grafana.serviceConfig.EnvironmentFile = "/binds/grafana_key";
@@ -104,6 +109,7 @@
       enable = true;
       extraOptions = [
         "-httpListenAddr=:${toString ports.vicmetrics}"
+        "-otlpGRPCListenAddr=:${toString ports.vicmetrics_grpc}"
       ];
 
       prometheusConfig = {
