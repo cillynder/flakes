@@ -92,8 +92,8 @@
             inherit inputs;
             modules = import ./modules { lib = nixpkgs.lib; };
             gcSecrets = if isCi
-            then builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt/shared.json")
-            else builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt_stub.json");
+            then builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt_stub.json")
+            else builtins.fromJSON (builtins.readFile "${self}/secrets.gcrypt/shared.json");
           };
         };
 
