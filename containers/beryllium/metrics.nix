@@ -47,6 +47,13 @@
       OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
     };
 
+    services.journald.upload = {
+      enable = true;
+      settings.Upload = {
+        URL = "http://${ip.client4}:${toString ports.victraces_grpc}/insert/journald";
+      };
+    };
+
     systemd.services.grafana.serviceConfig.EnvironmentFile = "/binds/grafana_key";
     services.grafana = {
       enable = true;
@@ -63,6 +70,9 @@
       };
 
       declarativePlugins = with pkgs.grafanaPlugins; [
+        jaeger
+        tempo
+        victoriametrics-logs-datasource
         victoriametrics-metrics-datasource
       ];
 
@@ -98,6 +108,28 @@
               type = "victoriametrics-metrics-datasource";
               access = "proxy";
               url = "http://${ip.client4}:${toString ports.vicmetrics}";
+              isDefault = true;
+              version = 2;
+            }
+            {
+              name = "VictoriaLogs";
+              type = "victoriametrics-logs-datasource";
+              access = "proxy";
+              url = "http://${ip.client4}:${toString ports.viclogs}";
+              isDefault = true;
+            }
+            {
+              name = "Jaeger";
+              type = "jaeger";
+              access = "proxy";
+              url = "http://${ip.client4}:${toString ports.victraces}/select/jaeger";
+              isDefault = true;
+            }
+            {
+              name = "Tempo";
+              type = "tempo";
+              access = "proxy";
+              url = "http://${ip.client4}:${toString ports.victraces}/select/tempo";
               isDefault = true;
             }
           ];
@@ -143,7 +175,16 @@
     services.victoriatraces = {
       enable = true;
       extraOptions = [
+        "-httpListenAddr=:${toString ports.victraces}"
         "-otlpGRPCListenAddr=:${toString ports.victraces_grpc}"
+      ];
+    };
+
+    services.victorialogs = {
+      enable = true;
+      extraOptions = [
+        "-httpListenAddr=:${toString ports.viclogs}"
+        "-retentionPeriod=14d"
       ];
     };
   };
