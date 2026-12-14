@@ -43,7 +43,7 @@
       allow_otlp = true;
     };
     services.matrix-continuwuity.extraEnvironment = {
-      OTEL_EXPORTER_OTLP_ENDPOINT = "http://${ip.client4}:${toString ports.vicmetrics_grpc}";
+      OTEL_EXPORTER_OTLP_ENDPOINT = "http://${ip.client4}:${toString ports.victraces_grpc}";
       OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
     };
 
@@ -109,7 +109,6 @@
       enable = true;
       extraOptions = [
         "-httpListenAddr=:${toString ports.vicmetrics}"
-        "-otlpGRPCListenAddr=:${toString ports.vicmetrics_grpc}"
       ];
 
       prometheusConfig = {
@@ -139,6 +138,13 @@
           }
         ];
       };
+    };
+
+    services.victoriatraces = {
+      enable = true;
+      extraOptions = [
+        "-otlpGRPCListenAddr=:${toString ports.victraces_grpc}"
+      ];
     };
   };
 }
