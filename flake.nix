@@ -116,7 +116,7 @@
         {
           inherit (pkgs.me) linux-lava spotify-adblock;
           inherit (pkgs) neovim;
-          ncro = inputs.ncro.packages.aarch64-linux.ncro;
+          ncro = inputs.ncro.packages.x86_64-linux.ncro;
           niri = inputs.niri.packages.x86_64-linux.niri;
           linux-lava-ccache = pkgs.me.linux-lava.override { useCcache = true; };
         };
