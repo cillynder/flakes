@@ -24,6 +24,14 @@ in {
       redirectTTL = "25h";
     };
 
+    gc = {
+      enable = true;
+      olderThan = "720h";
+      failedUploadsOlderThan = "6h";
+      schedule = "daily";
+      randomizedDelaySec = 1800;
+    };
+
     apiTokenFile = config.age.secrets."niks3_api_token".path;
     signKeyFiles = [ config.age.secrets."niks3_signing_key".path ];
 
