@@ -15,11 +15,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        runner: [ ubuntu-latest ]
+        package:
+          - .#eww
+          - .#hyprland
+          - .#linux-lava
+          - .#ncro
+          - .#neovim
+          - .#niri
         include:
-          - { runner: ubuntu-latest,    package: .#linux-lava }
-          - { runner: ubuntu-latest,    package: .#neovim }
-          - { runner: ubuntu-latest,    package: .#niri }
-          - { runner: ubuntu-latest,    package: .#ncro }
           - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
           - { runner: ubuntu-26.04-arm, package: .#ncro }
     steps:

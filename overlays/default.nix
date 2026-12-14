@@ -4,6 +4,7 @@ builtins.map (path: import path) [
   ./ccache.nix
   ./eww.nix
   ./ghidra.nix
+  ./hyprland.nix
   ./jetbrains.nix
   ./material-icons.nix
   ./openldap.nix
