@@ -9,16 +9,18 @@ shift
 
 nom build .#nixosConfigurations.seedling.config.system.build.{metadata,squashfs}
 
-doas echo
+nixhash="$(basename $(readlink -f ./result) -tarball)"
+imagename="$(basename ./result/tarball/*.tar.xz .tar.xz)"
+ialias="$(nixhash)-$(imagename)"
 
-imagefp=$(doas incus image import \
+if ! incus image info "$alias" >/dev/null 2>&1; then
+  doas incus image import \
+    --alias "$ialias"
     result/tarball/*.tar.xz \
     result-1/nixos-lxc-image-x86_64-linux.squashfs \
-| awk '{print $NF}')
-doas incus network create incusbr-$name
-doas incus launch "$imagefp" "$name" --network "incusbr-$name" -p default -p container "$@"
+fi
 
-doas incus image delete "$imagefp"
-rm result result-1
+doas incus network create incusbr-$name
+doas incus launch "$ialias" "$name" --network "incusbr-$name" -p default -p container "$@"
 
 cd "$opwd"

@@ -22,6 +22,7 @@
             { pkgs, ... }:
             {
               networking.hostName = "";
+              system.stateVersion = "27.05";
               environment.systemPackages = [ pkgs.neovim ];
 
               networking.firewall.trustedInterfaces = [ "tailscale0" ];
