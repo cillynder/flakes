@@ -7,6 +7,8 @@ let
 
   rin = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPru5eTBvHJ4ZmrrzPRHCGM09wQP/ZHSaKYalDuBVO15";
 in {
+  "secrets/tailscale/container-20270316.age".publicKeys = [ anemone rin ];
+
   "secrets/passwd.age".publicKeys = [ alyssum anemone blossom rin ];
   "secrets/passwd_smbcilly.age".publicKeys = [ alyssum rin ];
   "secrets/passwd_smbkujira.age".publicKeys = [ alyssum rin ];
