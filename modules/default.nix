@@ -59,7 +59,9 @@ in {
     ./system/tailscale.nix
     ./system/virtualisation.nix
     ./system/wireguard.nix
-  ];
+  ] // {
+    incusv2 = ../incus/module.nix;
+  };
   user = mkAttrsFromPaths [
     ./user/catppuccin.nix
     ./user/comma.nix

@@ -59,6 +59,12 @@ in {
       type = with lib.types; listOf str;
     };
 
+    # main network interface
+    mainInterface = lib.mkOption {
+      type = with lib.types; nullOr (uniq str);
+      default = null;
+    };
+
     beszel.containers = lib.mkOption {
       type = with lib.types; nullOr (listOf str);
       default = null;

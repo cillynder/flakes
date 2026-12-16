@@ -21,6 +21,7 @@
     flatpak
     greetd-hyprland
     gui
+    incusv2
     input
     kernel
     nix

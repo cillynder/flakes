@@ -1,0 +1,20 @@
+#!/usr/bin/env -S nix shell 'nixpkgs#nix-output-monitor' -c bash
+
+opwd="$PWD"
+cd "$(dirname "$0")"
+
+name="$1"
+
+SEEDING_HOSTNAME=$name nom build --impure .#nixosConfigurations.seedling.config.system.build.{metadata,squashfs}
+
+imagefp=$(incus image import \
+    result/tarball/*.tar.xz \
+    result-1/nixos-lxc-image-x86_64-linux.squashfs \
+| awk '{print $NF}')
+incus network create incusbr-$name
+incus launch "$imagefp" "$name" --network "incusbr-$name"
+
+incus image delete "$imagefp"
+rm result result-1
+
+cd "$opwd"
