@@ -29,7 +29,7 @@
               networking.firewall.trustedInterfaces = [ "tailscale0" ];
               services.tailscale = {
                 enable = true;
-                authKeyFile = "/run/tailscale_auth";
+                authKeyFile = "/tailscale_auth";
                 openFirewall = true;
                 useRoutingFeatures = "client";
               };

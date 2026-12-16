@@ -47,7 +47,7 @@
               tailscale = {
                 type = "disk";
                 source = config.age.secrets.tailscale_container.path;
-                path = "/run/tailscale_auth";
+                path = "/tailscale_auth";
                 readonly = true;
                 shift = true;
               };
