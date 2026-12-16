@@ -33,7 +33,7 @@
                 openFirewall = true;
                 useRoutingFeatures = "client";
               };
-              systemd.services.tailscaled.serviceConfig.StandardOutput = "truncate:/var/lib/tailscale/syslog.log";
+              systemd.services.tailscaled.serviceConfig.StandardOutput = "truncate:/run/tailscale.log";
             }
           )
         ];

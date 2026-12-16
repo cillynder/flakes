@@ -1,5 +1,5 @@
 { config, ... }: {
-  age.secrets.tailscale_container.file = ../secrets/tailscale/container.age;
+  age.secrets.tailscale_container.file = ../secrets/tailscale/container-20270316.age;
   systemd.tmpfiles.rules = [
     "h /persist/incus_volumes - - - - +C"
   ];

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+name="$1"
+
+doas incus delete --force $name
+doas incus network delete incusbr-$name
