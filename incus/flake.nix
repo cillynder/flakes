@@ -14,16 +14,14 @@
     nixosModule = import ./module.nix;
 
     nixosConfigurations = {
-      seedling = let
-        hostname = builtins.getEnv "SEEDLING_HOSTNAME";
-      in inputs.nixpkgs.lib.nixosSystem {
+      seedling = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           "${inputs.nixpkgs}/nixos/modules/virtualisation/lxc-container.nix"
           (
             { pkgs, ... }:
             {
-              networking.hostName = hostname;
+              networking.hostName = "";
               environment.systemPackages = [ pkgs.neovim ];
 
               networking.firewall.trustedInterfaces = [ "tailscale0" ];

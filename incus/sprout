@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 name="$1"
 shift
 
-SEEDING_HOSTNAME=$name nom build --impure .#nixosConfigurations.seedling.config.system.build.{metadata,squashfs}
+nom build .#nixosConfigurations.seedling.config.system.build.{metadata,squashfs}
 
 doas echo
 
