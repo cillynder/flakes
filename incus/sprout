@@ -7,16 +7,16 @@ cd "$(dirname "$0")"
 name="$1"
 shift
 
-nom build ..#nixosConfigurations.seedling-$(uname -m).config.system.build.{metadata,squashfs}
+nom build ..#seedling
 
-nixhash="$(basename $(readlink -f ./result) -tarball)"
+nixhash="$(basename $(readlink -f ./result) -seedling)"
 ialias="seedling-$nixhash"
 
 if ! doas incus image info "$ialias" >/dev/null 2>&1; then
   doas incus image import \
     --alias "$ialias" \
-    result/tarball/*.tar.xz \
-    result-1/nixos-lxc-image-x86_64-linux.squashfs
+    result/metadata.tar.xz \
+    result/root.squashfs
 fi
 
 n=0

@@ -1,23 +1,11 @@
-nixpkgs: system: nixpkgs.lib.nixosSystem {
-  system = system;
-  modules = [
-    "${nixpkgs}/nixos/modules/virtualisation/lxc-container.nix"
-    (
-      { pkgs, ... }:
-      {
-        networking.hostName = "";
-        system.stateVersion = "27.05";
-        environment.systemPackages = [ pkgs.neovim ];
-
-        networking.firewall.trustedInterfaces = [ "tailscale0" ];
-        services.tailscale = {
-          enable = true;
-          authKeyFile = "/tailscale_auth";
-          openFirewall = true;
-          useRoutingFeatures = "client";
-        };
-        systemd.services.tailscaled.serviceConfig.StandardOutput = "truncate:/run/tailscale.log";
-      }
-    )
-  ];
-}
+{ inputs, runCommand, stdenv, ... }:
+let
+  system = import ./seedling-config.nix inputs stdenv.hostPlatform.system;
+  metadata = system.config.system.build.metadata;
+  squashfs = system.config.system.build.squashfs;
+in
+runCommand "seedling" {} ''
+  mkdir -p $out/bin $out/share
+  cp ${metadata}/tarball/*.tar.xz $out/metadata.tar.xz
+  cp ${squashfs}/*.squashfs $out/root.squashfs
+''

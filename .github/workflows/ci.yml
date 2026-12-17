@@ -23,10 +23,12 @@ jobs:
           - .#ncro
           - .#neovim
           - .#niri
+          - .#seedling
           - .#wpa_supplicant
         include:
           - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
           - { runner: ubuntu-26.04-arm, package: .#ncro }
+          - { runner: ubuntu-26.04-arm, package: .#seedling }
     steps:
       - uses: actions/checkout@v7
         with:

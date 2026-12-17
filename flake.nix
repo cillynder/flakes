@@ -111,12 +111,22 @@
       nixosConfigurations."ci-dandelion" = mkSystemCi nixpkgs "dandelion" "aarch64-linux" [];
       nixosConfigurations."ci-hyacinth" = mkSystemCi nixpkgs "hyacinth" "x86_64-linux" [];
 
-      nixosConfigurations."seedling-x86_64" = import ./incus/seedling.nix nixpkgs "x86_64-linux";
-      nixosConfigurations."seedling-aarch64" = import ./incus/seedling.nix nixpkgs "aarch64-linux";
+      nixosConfigurations."seedling-x86_64" = import ./incus/seedling-config.nix nixpkgs "x86_64-linux";
+      nixosConfigurations."seedling-aarch64" = import ./incus/seedling-config.nix nixpkgs "aarch64-linux";
 
-      packages."aarch64-linux" = {
-        ncro = inputs.ncro.packages.aarch64-linux.ncro;
-      };
+      packages."aarch64-linux" =
+        let
+          pkgs = import nixpkgs rec {
+            overlays = (patchOverlaysWithLinuxLava nixpkgs system) ++ [
+              inputs.neovim-nightly.overlays.default
+            ];
+            system = "aarch64-linux";
+          };
+        in
+        {
+          ncro = inputs.ncro.packages.aarch64-linux.ncro;
+          seedling = pkgs.callPackage ./incus/seedling.nix { inherit inputs; };
+        };
       packages."x86_64-linux" =
         let
           pkgs = import nixpkgs rec {
@@ -137,6 +147,7 @@
           ncro = inputs.ncro.packages.x86_64-linux.ncro;
           niri = inputs.niri.packages.x86_64-linux.niri;
           linux-lava-ccache = pkgs.me.linux-lava.override { useCcache = true; };
+          seedling = pkgs.callPackage ./incus/seedling.nix { inherit inputs; };
         };
     };
 }
