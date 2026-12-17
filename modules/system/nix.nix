@@ -17,7 +17,7 @@ in {
     package = pkgs.nixVersions.latest;
 
     settings = rec {
-      extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
+      extra-sandbox-paths = lib.mkIf config.programs.ccache.enable [ config.programs.ccache.cacheDir ];
       substituters = lib.mkForce [ "http://localhost:${toString port}" ];
       trusted-substituters = substituters;
       trusted-users = [ "root" "rin" ];
