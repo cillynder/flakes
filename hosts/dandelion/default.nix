@@ -49,4 +49,8 @@
 
   me.environment = "headless";
   me.binds."/var/lib/docker" = "docker";
+
+  users.users.root.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPru5eTBvHJ4ZmrrzPRHCGM09wQP/ZHSaKYalDuBVO15 rin"
+  ];
 }

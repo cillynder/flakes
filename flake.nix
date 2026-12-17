@@ -166,9 +166,7 @@
 
       deploy.nodes.dandelion = {
         hostname = "dandelion";
-        sshUser = "hana";
-        sudo = "doas -u";
-        interactiveSudo = true;
+        sshUser = "root";
         remoteBuild = true;
         profiles.system = {
           user = "root";
