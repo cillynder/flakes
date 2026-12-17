@@ -14,14 +14,17 @@
 
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    aagl.url = "github:ezKEa/aagl-gtk-on-nix";
-    catppuccin.url = "github:catppuccin/nix";
-    catppuccin.inputs.nixpkgs.follows = "nixpkgs";
-    catppuccin-palette = { url = "github:catppuccin/palette"; flake = false; };
+    deploy-rs.url = "github:serokell/deploy-rs";
+    deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
     ncro.url = "github:manic-systems/ncro";
     ncro.inputs.nixpkgs.follows = "nixpkgs";
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
     neovim-nightly.inputs.nixpkgs.follows = "nixpkgs";
+
+    aagl.url = "github:ezKEa/aagl-gtk-on-nix";
+    catppuccin.url = "github:catppuccin/nix";
+    catppuccin.inputs.nixpkgs.follows = "nixpkgs";
+    catppuccin-palette = { url = "github:catppuccin/palette"; flake = false; };
     niri.url = "github:cillynder/niri/mini";
     niri.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -62,7 +65,7 @@
     c-hessonite.url = "path:./containers/openconnect";
   };
 
-  outputs = { self, agenix, catppuccin, nixpkgs, ... } @ inputs:
+  outputs = { self, agenix, catppuccin, deploy-rs, nixpkgs, ... } @ inputs:
     let
       overlays = (import ./overlays)
         ++ [(final: prev: {
@@ -111,8 +114,8 @@
       nixosConfigurations."ci-dandelion" = mkSystemCi nixpkgs "dandelion" "aarch64-linux" [];
       nixosConfigurations."ci-hyacinth" = mkSystemCi nixpkgs "hyacinth" "x86_64-linux" [];
 
-      nixosConfigurations."seedling-x86_64" = import ./incus/seedling-config.nix nixpkgs "x86_64-linux";
-      nixosConfigurations."seedling-aarch64" = import ./incus/seedling-config.nix nixpkgs "aarch64-linux";
+      nixosConfigurations."seedling-x86_64" = import ./incus/seedling-config.nix inputs "x86_64-linux";
+      nixosConfigurations."seedling-aarch64" = import ./incus/seedling-config.nix inputs "aarch64-linux";
 
       packages."aarch64-linux" =
         let
@@ -124,6 +127,7 @@
           };
         in
         {
+          deploy-rs = inputs.deploy-rs.packages.aarch64-linux.deploy-rs;
           ncro = inputs.ncro.packages.aarch64-linux.ncro;
           seedling = pkgs.callPackage ./incus/seedling.nix { inherit inputs; };
         };
@@ -144,10 +148,32 @@
             neovim
             wpa_supplicant
             ;
+          deploy-rs = inputs.deploy-rs.packages.x86_64-linux.deploy-rs;
           ncro = inputs.ncro.packages.x86_64-linux.ncro;
           niri = inputs.niri.packages.x86_64-linux.niri;
           linux-lava-ccache = pkgs.me.linux-lava.override { useCcache = true; };
           seedling = pkgs.callPackage ./incus/seedling.nix { inherit inputs; };
         };
+
+      deploy.nodes.con2 = {
+        hostname = "con2";
+        sshUser = "root";
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.seedling-x86_64;
+        };
+      };
+
+      deploy.nodes.dandelion = {
+        hostname = "dandelion";
+        sshUser = "hana";
+        sudo = "doas -u";
+        interactiveSudo = true;
+        remoteBuild = true;
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.aarch64-linux.activate.nixos self.nixosConfigurations.dandelion;
+        };
+      };
     };
 }

@@ -25,6 +25,6 @@ while doas incus network info "incusbr-$n" >/dev/null 2>&1; do
 done
 
 doas incus network create "incusbr-$n"
-doas incus launch "$ialias" "$name" --network "incusbr-$n" -p default -p container "$@"
+doas incus launch "$ialias" "$name" -c security.nesting=true --network "incusbr-$n" -p default -p container "$@"
 
 cd "$opwd"

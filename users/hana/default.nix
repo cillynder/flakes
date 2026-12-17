@@ -1,4 +1,4 @@
-{ config, lib, modules, pkgs, ... }: {
+{ inputs, modules, pkgs, ... }: {
   programs.nh.flake = "/persist/hana/flakes";
   programs.zsh.enable = true;
   users.users.hana = {
@@ -14,7 +14,7 @@
     ];
   };
 
-  home-manager.users.hana = { config, lib, pkgs, ... }: {
+  home-manager.users.hana = { lib, ... }: {
     home = {
       username = "hana";
       homeDirectory = "/home/hana";
@@ -29,6 +29,8 @@
       sessionVariables
       zsh
     ];
+
+    home.packages = [ inputs.deploy-rs.packages.x86_64-linux.deploy-rs ];
 
     programs.git.signing.signByDefault = lib.mkForce false;
     programs.zsh.history.path = lib.mkForce "/persist/hana/zsh_history";

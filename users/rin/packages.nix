@@ -20,6 +20,8 @@ in {
     pnpm
     unrar
     yt-dlp
+
+    inputs.deploy-rs.packages.x86_64-linux.deploy-rs
   ] ++ lib.optionals (config.me.environment == "desktop") [
     krita
     lutris

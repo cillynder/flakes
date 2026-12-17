@@ -17,6 +17,7 @@ jobs:
       matrix:
         runner: [ ubuntu-latest ]
         package:
+          - .#deploy-rs
           - .#eww
           - .#hyprland
           - .#linux-lava
@@ -27,6 +28,7 @@ jobs:
           - .#wpa_supplicant
         include:
           - { runner: ubuntu-26.04-arm, package: ./containers/beryllium#continuwuity }
+          - { runner: ubuntu-26.04-arm, package: .#deploy-rs }
           - { runner: ubuntu-26.04-arm, package: .#ncro }
           - { runner: ubuntu-26.04-arm, package: .#seedling }
     steps:

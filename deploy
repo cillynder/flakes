@@ -1,0 +1,4 @@
+#!/usr/bin/env -S nix shell '.#deploy-rs' 'nixpkgs#nix-output-monitor' -c bash
+# vim: ft=sh
+
+NIX_SSHOPTS="-oControlMaster=no" deploy "$@" -- --log-format internal-json -v |& nom --json
