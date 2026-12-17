@@ -111,6 +111,9 @@
       nixosConfigurations."ci-dandelion" = mkSystemCi nixpkgs "dandelion" "aarch64-linux" [];
       nixosConfigurations."ci-hyacinth" = mkSystemCi nixpkgs "hyacinth" "x86_64-linux" [];
 
+      nixosConfigurations."seedling-x86_64" = import ./incus/seedling.nix nixpkgs "x86_64-linux";
+      nixosConfigurations."seedling-aarch64" = import ./incus/seedling.nix nixpkgs "aarch64-linux";
+
       packages."aarch64-linux" = {
         ncro = inputs.ncro.packages.aarch64-linux.ncro;
       };

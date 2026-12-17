@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 name="$1"
 shift
 
-nom build .#nixosConfigurations.seedling.config.system.build.{metadata,squashfs}
+nom build ..#nixosConfigurations.seedling-$(uname -m).config.system.build.{metadata,squashfs}
 
 nixhash="$(basename $(readlink -f ./result) -tarball)"
 ialias="seedling-$nixhash"
