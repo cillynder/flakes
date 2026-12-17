@@ -1,6 +1,8 @@
 #!/bin/sh
 
-name="$1"
+for name in "$@"; do
+    doas incus delete --force $name
+done
 
-doas incus delete --force $name
-doas incus network delete incusbr-$name
+networks=$(doas incus network list --format json | jq '.[] | select(.name | startswith("incusbr-")) | select(.used_by | length == 0) | .name' | xargs)
+doas incus network delete $networks
