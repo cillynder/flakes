@@ -2,6 +2,12 @@ profiles: [default, container]
 config:
   security.nesting: true
 devices:
+  persist:
+    type: disk
+    source: /persist/containers/beryllium
+    path: /persist
+    readonly: false
+    shift: true
   grafana_key:
     type: disk
     source: /run/agenix/grafana_key

@@ -34,7 +34,7 @@
           livekit.guest
           metrics.guest
           mautrix-discord.guest
-        ]; 
+        ];
       }];
     };
 

@@ -15,6 +15,7 @@
     openFirewall = true;
     useRoutingFeatures = "client";
   };
+  systemd.services.systemd-udev-trigger.enable = false; # silence udev log spam
   systemd.services.tailscaled.serviceConfig.StandardOutput = "truncate:/run/tailscale.log";
 
   users.users.root.openssh.authorizedKeys.keys = [

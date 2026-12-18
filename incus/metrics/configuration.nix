@@ -1,6 +1,7 @@
-{ shared, config, pkgs, ... }: {
+shared: { config, pkgs, ... }: {
   networking.firewall.allowedTCPPorts = [ shared.ports.grafana ];
 
+  systemd.tmpfiles.rules = [ "d /persist/grafana 700 grafana grafana" ];
   fileSystems."${config.services.grafana.dataDir}" = {
     device = "/persist/grafana";
     fsType = "none";
@@ -44,15 +45,15 @@
             foldersFromFilesStructure = true;
           };
         }
-        {
-          name = "declarative dashbaords";
-          disableDeletion = true;
-          allowUiUpdates = false;
-          options = {
-            path = ./dashboards;
-            foldersFromFilesStructure = true;
-          };
-        }
+        # {
+        #   name = "declarative dashbaords";
+        #   disableDeletion = true;
+        #   allowUiUpdates = false;
+        #   options = {
+        #     path = ./dashboards;
+        #     foldersFromFilesStructure = true;
+        #   };
+        # }
       ];
 
       datasources.settings = {

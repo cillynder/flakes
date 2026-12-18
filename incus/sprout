@@ -1,16 +1,19 @@
 #!/usr/bin/env -S nix shell 'nixpkgs#nix-output-monitor' -c bash
 # vim: ft=sh
 
+set -euo pipefail
+
 opwd="$PWD"
 cd "$(dirname "$0")"
 
 hostname="$1"
 shift
 
-if [ "$#" -ge 2 ]; then
-  name="$2"
-  config="$2/incus.yaml"
+if [ "$#" -ge 1 ]; then
+  name="$1"
+  config="$1/incus.yaml"
   nom build "./$name#"
+  shift
 else
   name="seedling"
   config="./seedling.yaml"
