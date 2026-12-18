@@ -63,6 +63,9 @@
     c-fluorite.url = "path:./containers/fluorite";
     c-garnet.url = "path:./containers/garnet";
     c-hessonite.url = "path:./containers/openconnect";
+
+    incus-beryllium.url = "path:./incus/beryllium";
+    incus-metrics.url = "path:./incus/metrics";
   };
 
   outputs = { self, agenix, catppuccin, deploy-rs, nixpkgs, ... } @ inputs:

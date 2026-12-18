@@ -1,0 +1,16 @@
+profiles: [default, container]
+config:
+  security.nesting: true
+devices:
+  grafana_key:
+    type: disk
+    source: /run/agenix/grafana_key
+    path: /binds/grafana_key
+    readonly: true
+    shift: true
+  mautrix_discord_env:
+    type: disk
+    source: /run/agenix/mautrix_discord_env
+    path: /binds/mautrix_discord_env
+    readonly: true
+    shift: true

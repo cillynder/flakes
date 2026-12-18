@@ -4,13 +4,22 @@
 opwd="$PWD"
 cd "$(dirname "$0")"
 
-name="$1"
+hostname="$1"
 shift
 
-nom build ..#seedling
+if [ "$#" -ge 2 ]; then
+  name="$2"
+  config="$2/incus.yaml"
+  nom build "./$name#"
+else
+  name="seedling"
+  config="./seedling.yaml"
+  nom build "..#seedling"
+fi
 
-nixhash="$(basename $(readlink -f ./result) -seedling)"
-ialias="seedling-$nixhash"
+fn=$(basename $(readlink -f ./result))
+nixhash="${fn%%-*}"
+ialias="$name-$nixhash"
 
 if ! doas incus image info "$ialias" >/dev/null 2>&1; then
   doas incus image import \
@@ -25,6 +34,6 @@ while doas incus network info "incusbr-$n" >/dev/null 2>&1; do
 done
 
 doas incus network create "incusbr-$n"
-doas incus launch "$ialias" "$name" -c security.nesting=true --network "incusbr-$n" -p default -p container "$@"
+doas incus launch "$ialias" "$hostname" --network "incusbr-$n" "$@" < $config
 
 cd "$opwd"

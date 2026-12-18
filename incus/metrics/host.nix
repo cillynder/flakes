@@ -1,0 +1,14 @@
+{ shared, ... }: {
+  age.secrets.grafana_key.file = ../../secrets/grafana_key.age;
+  age.secrets.mautrix_discord_env.file = ../../secrets/mautrix_discord_env.age;
+
+  services.nginx.virtualHosts."${shared.fqdns.grafana}" = {
+    useACMEHost = "qtnet.work";
+    forceSSL = true;
+
+    locations."/" = {
+      proxyPass = "http://localhost:${toString shared.ports.grafana}";
+      proxyWebsockets = true;
+    };
+  };
+}
