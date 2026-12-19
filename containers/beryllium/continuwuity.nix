@@ -117,7 +117,7 @@
 
         allow_prometheus_metrics = true;
         prometheus_metrics_token = (import ../../incus/metrics/shared.nix).continuwuity.token;
-        allow_otlp = true;
+        # allow_otlp = true;
         well_known = {
           client = "https://${fqdns.server}";
           server = "${fqdns.server}:443";
