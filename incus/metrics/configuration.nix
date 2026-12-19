@@ -1,7 +1,10 @@
 shared: { config, pkgs, ... }: {
   networking.firewall.allowedTCPPorts = [ shared.ports.grafana ];
 
-  systemd.tmpfiles.rules = [ "d /persist/grafana 700 grafana grafana" ];
+  systemd.tmpfiles.rules = [
+    "d /persist/grafana 700 grafana grafana"
+    "d /persist/grafana/dashboards 700 grafana grafana"
+  ];
   fileSystems."${config.services.grafana.dataDir}" = {
     device = "/persist/grafana";
     fsType = "none";
@@ -45,15 +48,15 @@ shared: { config, pkgs, ... }: {
             foldersFromFilesStructure = true;
           };
         }
-        # {
-        #   name = "declarative dashbaords";
-        #   disableDeletion = true;
-        #   allowUiUpdates = false;
-        #   options = {
-        #     path = ./dashboards;
-        #     foldersFromFilesStructure = true;
-        #   };
-        # }
+        {
+          name = "declarative dashbaords";
+          disableDeletion = true;
+          allowUiUpdates = false;
+          options = {
+            path = ./dashboards;
+            foldersFromFilesStructure = true;
+          };
+        }
       ];
 
       datasources.settings = {
@@ -79,19 +82,19 @@ shared: { config, pkgs, ... }: {
 
     prometheusConfig = {
       scrape_configs = [
-        # {
-        #   job_name = "continuwuity";
-        #   scheme = "https";
-        #   metrics_path = "/_continuwuity/metrics";
-        #   authorization = {
-        #     credentials = secret;
-        #   };
-        #   static_configs = [
-        #     {
-        #       targets = [ "http://${ip.client4}:${toString ports.continuwuity}" ];
-        #     }
-        #   ];
-        # }
+        {
+          job_name = "continuwuity";
+          scheme = "https";
+          metrics_path = "/_continuwuity/metrics";
+          authorization = {
+            credentials = shared.continuwuity.token;
+          };
+          static_configs = [
+            {
+              targets = [ shared.continuwuity.host ];
+            }
+          ];
+        }
         # {
         #   job_name = "rclone";
         #   scheme = "http";

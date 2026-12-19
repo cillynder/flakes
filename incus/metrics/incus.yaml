@@ -4,7 +4,7 @@ config:
 devices:
   persist:
     type: disk
-    source: /persist/containers/beryllium
+    source: /persist/containers/incus_metrics
     path: /persist
     readonly: false
     shift: true

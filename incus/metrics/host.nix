@@ -9,7 +9,7 @@ shared: { ... }: {
     forceSSL = true;
 
     locations."/" = {
-      proxyPass = "http://localhost:${toString shared.ports.grafana}";
+      proxyPass = "http://${shared.hostname}:${toString shared.ports.grafana}";
       proxyWebsockets = true;
     };
   };

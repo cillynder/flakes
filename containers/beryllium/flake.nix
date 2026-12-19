@@ -20,7 +20,6 @@
 
       continuwuity = import ./continuwuity.nix setup;
       livekit = import ./livekit.nix setup;
-      metrics = import ./metrics.nix setup;
       mautrix-discord = import ./mautrix-discord.nix setup;
 
       inherit (setup) ip name;
@@ -31,7 +30,6 @@
       imports = [
         continuwuity.host
         livekit.host
-        metrics.host
         mautrix-discord.host
       ];
 
@@ -56,7 +54,6 @@
           ./base.nix
           continuwuity.guest
           livekit.guest
-          metrics.guest
           mautrix-discord.guest
         ]; };
         specialArgs = { inherit inputs; };

@@ -21,6 +21,7 @@
           client_max_body_size 500M;
         '';
       };
+      locations."= /_continuwuity/metrics".extraConfig = "return 403;";
       locations."/_conduwuit".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
       locations."/_continuwuity".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
     };
@@ -28,6 +29,7 @@
     services.nginx.virtualHosts."${fqdns.name}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
+      locations."= /_continuwuity/metrics".extraConfig = "return 403;";
       locations."/_continuwuity".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
       locations."/.well-known/matrix".proxyPass = "http://${ip.client4}:${toString ports.continuwuity}";
     };
@@ -93,6 +95,10 @@
     services.matrix-continuwuity = {
       enable = true;
       package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # extraEnvironment = {
+      #   OTEL_EXPORTER_OTLP_ENDPOINT = "http://${ip.client4}:${toString ports.victraces_grpc}";
+      #   OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
+      # };
       settings.global = {
         address = ip.addresses;
         port = [ ports.continuwuity ];
@@ -109,6 +115,9 @@
         trusted_servers = [ "continuwuity.org" "matrix.org" "kyu.re" "suicide.diy" ];
         ignore_remote_content_type_checks = [ "instellate" ];
 
+        allow_prometheus_metrics = true;
+        prometheus_metrics_token = (import ../../incus/metrics/shared.nix).continuwuity.token;
+        allow_otlp = true;
         well_known = {
           client = "https://${fqdns.server}";
           server = "${fqdns.server}:443";
