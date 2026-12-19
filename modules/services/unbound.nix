@@ -31,20 +31,27 @@ in {
     enable = true;
     stateDir = dir;
     settings = {
-      forward-zone = [{
-        name = ".";
-        forward-tls-upstream = true;
-        forward-addr = [
-          "2606:4700:4700::1111@853#cloudflare-dns.com"
-          "2606:4700:4700::1001@853#cloudflare-dns.com"
-          "2001:4860:4860::8888@853#dns.google"
-          "2001:4860:4860::8844@853#dns.google"
-          "1.1.1.1@853#cloudflare-dns.com"
-          "1.0.0.1@853#cloudflare-dns.com"
-          "8.8.8.8@853#dns.google"
-          "8.8.4.4@853#dns.google"
-        ];
-      }];
+      forward-zone = [
+        {
+          name = ".";
+          forward-tls-upstream = true;
+          forward-addr = [
+            "2606:4700:4700::1111@853#cloudflare-dns.com"
+            "2606:4700:4700::1001@853#cloudflare-dns.com"
+            "2001:4860:4860::8888@853#dns.google"
+            "2001:4860:4860::8844@853#dns.google"
+            "1.1.1.1@853#cloudflare-dns.com"
+            "1.0.0.1@853#cloudflare-dns.com"
+            "8.8.8.8@853#dns.google"
+            "8.8.4.4@853#dns.google"
+          ];
+        }
+        {
+          name = "ts.net.";
+          forward-addr = [ "100.100.100.100" ];
+          forward-no-cache = true;
+        }
+      ];
 
       remote-control = {
         control-enable = true;
@@ -62,7 +69,7 @@ in {
           "fd7a:115c:a1e0::/48 allow"
           "${gcSecrets.wireguard.ipv6Subnet}:/80 allow"
         ];
-        domain-insecure = [ "\"local.lava.moe\"" ];
+        domain-insecure = [ "\"local.lava.moe\"" "\"ts.net.\"" ];
         local-zone = [ "\"warden.local.lava.moe.\" redirect" ];
         local-data = [
           "\"warden.local.lava.moe. IN A 10.100.0.2\""
