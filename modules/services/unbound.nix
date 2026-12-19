@@ -1,4 +1,4 @@
-{ inputs, pkgs, gcSecrets, ... }:
+{ inputs, config, lib, pkgs, gcSecrets, ... }:
 let
   dir = "/persist/unbound";
 
@@ -7,14 +7,24 @@ let
     grep '^0\.0\.0\.0' "${inputs.stevenblack-hosts}/hosts" | awk '{print "local-zone: \""$2"\" always_refuse"}' | tail -n +2 >> "$out"
   '';
 in {
-  networking.firewall.interfaces."ve-+" = {
-    allowedUDPPorts = [ 53 853 ];
-    allowedTCPPorts = [ 53 853 ];
-  };
-  networking.firewall.interfaces.wg0 = {
-    allowedUDPPorts = [ 53 853 ];
-    allowedTCPPorts = [ 53 853 ];
-  };
+  networking.firewall.interfaces = lib.mkMerge [
+    { wg0 = {
+      allowedUDPPorts = [ 53 853 ];
+      allowedTCPPorts = [ 53 853 ];
+    }; }
+    (lib.mkIf (!config.networking.nftables.enable) {
+      "ve-+" = {
+        allowedUDPPorts = [ 53 853 ];
+        allowedTCPPorts = [ 53 853 ];
+      };
+    })
+    (lib.mkIf (config.networking.nftables.enable) {
+      "ve-*" = {
+        allowedUDPPorts = [ 53 853 ];
+        allowedTCPPorts = [ 53 853 ];
+      };
+    })
+  ];
   systemd.tmpfiles.rules = [ "d ${dir} 700 unbound unbound" ];
 
   services.unbound = {
