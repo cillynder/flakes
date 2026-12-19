@@ -15,6 +15,7 @@
 
     base
     docker
+    incusv2
     kernel
     nix
     packages
@@ -30,6 +31,8 @@
     modules.services.searxng
     modules.services.unbound
     modules.services.website
+
+    inputs.incus-metrics.nixosModule
 
     inputs.c-beryllium.nixosModule
     inputs.c-citrine.nixosModule
