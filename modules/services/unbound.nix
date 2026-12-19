@@ -51,7 +51,8 @@ in {
       };
 
       server = {
-        interface = [ "0.0.0.0" "::0" ];
+        # TODO: fix this
+        interface = [ "127.0.0.1" "::1" "tailscale0" "wg0" "ve-beryllium" "ve-citrine" "ve-diamond" ];
         access-control = [
           "127.0.0.1/8      allow"
           "10.0.0.0/8       allow"
