@@ -126,13 +126,6 @@
           support_pgp_key = "openpgp4fpr:059F098EBF0E9A13E10A46BF6500251E087653C9";
         };
 
-        matrix_rtc = {
-          foci = [{
-            type = "livekit";
-            livekit_service_url = "https://${fqdns.livekit}";
-          }];
-        };
-
         experiments = {
           msc3814 = true;  # MSC3814: Dehydrated devices with SSSS
           msc4155 = false; # MSC4155: Invite filtering | no sable support yet

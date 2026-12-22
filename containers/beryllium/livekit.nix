@@ -41,6 +41,15 @@
     networking.firewall.allowedTCPPorts = with ports; [ livekitRtc livekitJwt livekit ];
     networking.firewall.allowedUDPPortRanges = with ports; [ { from = livekitStart; to = livekitEnd; } ];
 
+    services.matrix-continuwuity.settings.global = {
+      matrix_rtc = {
+        foci = [{
+          type = "livekit";
+          livekit_service_url = "https://${fqdns.livekit}";
+        }];
+      };
+    };
+
     # LiveKit
     services.livekit = {
       enable = true;
