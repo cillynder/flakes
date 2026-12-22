@@ -24,11 +24,13 @@
     inherit inputs;
     name = shared.name;
     config = { imports = [
+      ../base.nix
       continuwuity.guest
       # livekit.guest
       # mautrix-discord.guest
     ]; };
     hostConfig = { imports = [
+      ./host.nix
       continuwuity.host
       # livekit.host
       # mautrix-discord.host
