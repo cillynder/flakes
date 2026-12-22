@@ -36,7 +36,7 @@
 
     inputs.vscode-server.nixosModules.default
 
-    # inputs.incus-beryllium.nixosModule
+    inputs.incus-beryllium.nixosModule
     inputs.incus-metrics.nixosModule
 
     ./filesystem.nix

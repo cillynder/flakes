@@ -13,11 +13,12 @@
     ncro.url = "github:manic-systems/ncro";
     ncro.inputs.nixpkgs.follows = "nixpkgs";
   };
-  outputs = { ... } @ inputs: (import ../flake_seed.nix {
+  outputs = inputs: let
+    shared = import ./shared.nix;
+  in (import ../flake_seed.nix {
     inherit inputs;
     name = "metrics";
-    sharedPath = ./shared.nix;
-    configPath = ./configuration.nix;
-    hostPath = ./host.nix;
+    config = import ./configuration.nix shared;
+    hostConfig = import ./host.nix shared;
   });
 }

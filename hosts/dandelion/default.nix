@@ -32,6 +32,7 @@
     modules.services.unbound
     modules.services.website
 
+    inputs.incus-beryllium.nixosModule
     inputs.incus-metrics.nixosModule
 
     inputs.c-beryllium.nixosModule
