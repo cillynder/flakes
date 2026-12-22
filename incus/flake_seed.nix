@@ -1,18 +1,14 @@
 {
   inputs,
   name,
-  sharedPath,
-  configPath,
-  hostConfigPath,
+  config,
+  hostConfig,
   extraOutputs ? {},
 }: let
   nixpkgs = inputs.nixpkgs;
-  shared = import sharedPath;
-  config = import configPath shared;
-  host = import hostConfigPath shared;
 in nixpkgs.lib.recursiveUpdate {
   nixosModule = { ... }: {
-    imports = [ host ];
+    imports = [ hostConfig ];
   };
 
   nixosConfigurations."${name}-x86_64" = nixpkgs.lib.nixosSystem {

@@ -1,10 +1,10 @@
-{ fqdns, ip, ports, ... }: {
+{ name, fqdns, ports, ... }: {
   host = { ... }: {
     services.nginx.virtualHosts."${fqdns.mautrixProxy}" = {
       useACMEHost = "qtnet.work";
       forceSSL = true;
       locations."/" = {
-        proxyPass = "http://${ip.client4}:${toString ports.mautrixDiscord}";
+        proxyPass = "http://${name}:${toString ports.mautrixDiscord}";
         proxyWebsockets = true;
       };
     };

@@ -1,4 +1,4 @@
-{ fqdns, ports, ip, ... }: {
+{ name, ip, fqdns, ports, ... }: {
   host = { ... }: {
     networking.firewall = {
       allowedTCPPorts = [ ports.livekitRtc ];
@@ -9,12 +9,12 @@
       {
         proto = "udp";
         sourcePort = "${toString ports.livekitStart}:${toString ports.livekitEnd}";
-        destination = "${ip.client4}:${toString ports.livekitStart}-${toString ports.livekitEnd}";
+        destination = "${ip}:${toString ports.livekitStart}-${toString ports.livekitEnd}";
       }
       {
         proto = "tcp";
         sourcePort = ports.livekitRtc;
-        destination = "${ip.client4}:${toString ports.livekitRtc}";
+        destination = "${ip}:${toString ports.livekitRtc}";
       }
     ];
 
@@ -25,10 +25,10 @@
         extraConfig = ''
             proxy_buffering off;
         '';
-        proxyPass = "http://${ip.client4}:${toString ports.livekitJwt}";
+        proxyPass = "http://${name}:${toString ports.livekitJwt}";
       };
       locations."/" = {
-        proxyPass = "http://${ip.client4}:${toString ports.livekit}";
+        proxyPass = "http://${name}:${toString ports.livekit}";
         proxyWebsockets = true;
       };
     };

@@ -1,12 +1,14 @@
 {
-  name = "beryllium";
+  name = "beryllium-staging";
 
-  fqdns = {
-    name = "qtnet.work";
-    server = "beryllium.qtnet.work";
-    metrics = "metrics.qtnet.work";
-    livekit = "livekit.qtnet.work";
-    mautrixProxy = "md-proxy.qtnet.work";
+  # for livekit forwarding
+  ip = "100.68.5.234";
+
+  fqdns = rec {
+    name = "staging.qtnet.work";
+    server = "beryllium." + name;
+    livekit = "livekit." + name;
+    mautrixProxy = "md-proxy." + name;
   };
 
   ports = {

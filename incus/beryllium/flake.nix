@@ -11,55 +11,27 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     continuwuity.url = "git+https://lab.lava.moe/qtnetwork/continuwuity?ref=qt";
   };
-  outputs = { nixpkgs, ... } @ inputs:
-  let
-    setup = import ./setup.nix;
+  outputs = inputs: let
+    shared = import ./shared.nix;
 
-    continuwuity = import ./config/continuwuity.nix setup;
-    livekit = import ./config/livekit.nix setup;
-    metrics = import ./config/metrics.nix setup;
-    mautrix-discord = import ./config/mautrix-discord.nix setup;
-
-    inherit (setup) name;
-  in {
-    packages."aarch64-linux".continuwuity = inputs.continuwuity.packages.aarch64-linux.default;
-
-    nixosConfigurations."${name}-x86_64" = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [{
-        imports = [
-          ./base.nix
-          continuwuity.guest
-          livekit.guest
-          metrics.guest
-          mautrix-discord.guest
-        ];
-      }];
+    continuwuity = import ./config/continuwuity.nix shared;
+    # livekit = import ./config/livekit.nix shared;
+    # mautrix-discord = import ./config/mautrix-discord.nix shared;
+  in (import ../flake_seed.nix {
+    inherit inputs;
+    name = shared.name;
+    config = { imports = [
+      continuwuity.guest
+      # livekit.guest
+      # mautrix-discord.guest
+    ]; };
+    hostConfig = { imports = [
+      continuwuity.host
+      # livekit.host
+      # mautrix-discord.host
+    ]; };
+    extraOutputs = {
+      packages."aarch64-linux".continuwuity = inputs.continuwuity.packages.aarch64-linux.default;
     };
-
-    nixosConfigurations."${name}-aarch64" = nixpkgs.lib.nixosSystem {
-      system = "aarch64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [{
-        imports = [
-          ./base.nix
-          continuwuity.guest
-          livekit.guest
-          metrics.guest
-          mautrix-discord.guest
-        ]; 
-      }];
-    };
-
-    nixosModule = { ... }: {
-      imports = [
-        ./config/base.nix
-        continuwuity.host
-        livekit.host
-        metrics.host
-        mautrix-discord.host
-      ];
-    };
-  };
+  });
 }

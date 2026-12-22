@@ -21,6 +21,7 @@
     certs."qtnet.work" = {
       extraDomainNames = [
         "*.qtnet.work"
+        "*.staging.qtnet.work"
       ];
     };
   };
