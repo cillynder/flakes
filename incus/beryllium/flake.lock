@@ -113,6 +113,26 @@
         "type": "github"
       }
     },
+    "ncro": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797198213,
+        "narHash": "sha256-1DxQEE8/Oz1kXK/0/KzMOiic5qoXS31smFMggvhwYUM=",
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "rev": "36ac0cf849fd88c965d03a0a5359c95e222609e3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -163,6 +183,7 @@
     "root": {
       "inputs": {
         "continuwuity": "continuwuity",
+        "ncro": "ncro",
         "nixpkgs": "nixpkgs_2"
       }
     },

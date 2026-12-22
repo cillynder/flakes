@@ -31,14 +31,14 @@ in nixpkgs.lib.recursiveUpdate {
 
   packages."x86_64-linux".default = let
     pkgs = import nixpkgs { system = "x86_64-linux"; };
-  in pkgs.callPackage ../seed.nix {
+  in pkgs.callPackage ./seed.nix {
     inherit name;
     systemConfig = inputs.self.nixosConfigurations."${name}-x86_64";
   };
 
   packages."aarch64-linux".default = let
     pkgs = import nixpkgs { system = "aarch64-linux"; };
-  in pkgs.callPackage ../seed.nix {
+  in pkgs.callPackage ./seed.nix {
     inherit name;
     systemConfig = inputs.self.nixosConfigurations."${name}-aarch64";
   };

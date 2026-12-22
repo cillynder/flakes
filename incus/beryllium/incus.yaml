@@ -1,0 +1,17 @@
+profiles: [default, container]
+config:
+  security.nesting: true
+devices:
+  persist:
+    type: disk
+    # TODO: just move this
+    source: /persist/containers/beryllium_staging
+    path: /persist
+    readonly: false
+    shift: true
+  mautrix_discord_env:
+    type: disk
+    source: /run/agenix/mautrix_discord_env
+    path: /binds/mautrix_discord_env
+    readonly: true
+    shift: true

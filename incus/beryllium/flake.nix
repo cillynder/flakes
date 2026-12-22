@@ -10,6 +10,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     continuwuity.url = "git+https://lab.lava.moe/qtnetwork/continuwuity?ref=qt";
+    # TODO: get rid of this sob
+    ncro.url = "github:manic-systems/ncro";
+    ncro.inputs.nixpkgs.follows = "nixpkgs";
   };
   outputs = inputs: let
     shared = import ./shared.nix;
