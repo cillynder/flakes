@@ -91,6 +91,10 @@ in {
     services.matrix-continuwuity = {
       enable = true;
       package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # extraEnvironment = {
+      #   OTEL_EXPORTER_OTLP_ENDPOINT = "http://${ip.client4}:${toString ports.victraces_grpc}";
+      #   OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
+      # };
       settings.global = {
         address = [ "0.0.0.0" ];
         port = [ ports.continuwuity ];
@@ -107,19 +111,15 @@ in {
         trusted_servers = [ "continuwuity.org" "matrix.org" "kyu.re" "suicide.diy" ];
         ignore_remote_content_type_checks = [ "instellate" ];
 
+        allow_prometheus_metrics = true;
+        prometheus_metrics_token = (import ../../metrics/shared.nix).continuwuity.token;
+        # allow_otlp = true;
         well_known = {
           client = "https://${fqdns.server}";
           server = "${fqdns.server}:443";
           support_email = "qtnet@lava.moe";
           support_mxid = "@cilly:${fqdns.name}";
           support_pgp_key = "openpgp4fpr:059F098EBF0E9A13E10A46BF6500251E087653C9";
-        };
-
-        matrix_rtc = {
-          foci = [{
-            type = "livekit";
-            livekit_service_url = "https://${fqdns.livekit}";
-          }];
         };
 
         experiments = {
