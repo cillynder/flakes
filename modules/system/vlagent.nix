@@ -7,6 +7,9 @@ in {
   services.vlagent = {
     enable = true;
     remoteWrite.url = "http://${host}:${toString port}/insert/native";
+    extraArgs = [
+      "-tmpDataPath=/var/cache/vlagent/tmp"
+    ];
   };
 
   services.journald.upload = {
