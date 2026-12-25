@@ -8,7 +8,7 @@ in {
     enable = true;
     remoteWrite.url = "http://${host}:${toString port}/insert/native";
     extraArgs = [
-      "-tmpDataPath=/var/cache/vlagent/tmp"
+      "-tmpDataPath=/var/cache/vlagent"
     ];
   };
 
