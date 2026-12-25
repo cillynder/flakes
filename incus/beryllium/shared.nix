@@ -1,11 +1,11 @@
 {
-  name = "beryllium-staging";
+  name = "beryllium";
 
   # for livekit forwarding
   ip = "100.68.5.234";
 
   fqdns = rec {
-    name = "staging.qtnet.work";
+    name = "qtnet.work";
     server = "beryllium." + name;
     livekit = "livekit." + name;
     mautrixProxy = "md-proxy." + name;

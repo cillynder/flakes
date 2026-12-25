@@ -4,8 +4,7 @@ config:
 devices:
   persist:
     type: disk
-    # TODO: just move this
-    source: /persist/containers/beryllium_staging
+    source: /persist/containers/beryllium
     path: /persist
     readonly: false
     shift: true
