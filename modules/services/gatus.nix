@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   fqdn = "status.lava.moe";
   port = 39847;
+
+  metricsConfig = import ../../incus/metrics/shared.nix;
+  metricsUrl = lib.mapAttrs (name: value: "http://${metricsConfig.hostname}:${toString value}/health") metricsConfig.ports;
 
   jsonFormat = pkgs.formats.json {};
 in {
@@ -81,21 +84,49 @@ in {
           ];
         }
         {
-          name = "grafana";
-          url = "https://metrics.qtnet.work/api/health";
-          group = "public:matrix (beryllium)";
-          conditions = [
-            "[STATUS] == 200"
-            "[BODY].database == ok"
-          ];
-        }
-        {
           name = "mautrix-discord";
           url = "https://md-proxy.qtnet.work/_matrix/mau/ready";
           group = "public:matrix (beryllium)";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == {}"
+          ];
+        }
+
+        {
+          name = "grafana";
+          url = "https://metrics.qtnet.work/api/health";
+          group = "local:metrics (iodite)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY].database == ok"
+          ];
+        }
+        {
+          name = "victoriametrics";
+          url = metricsUrl.vicmetrics;
+          group = "local:metrics (iodite)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY] == OK"
+          ];
+        }
+        {
+          name = "victorialogs";
+          url = metricsUrl.viclogs;
+          group = "local:metrics (iodite)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY] == OK"
+          ];
+        }
+        {
+          name = "victoriatraces";
+          url = metricsUrl.victraces;
+          group = "local:metrics (iodite)";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY] == OK"
           ];
         }
 
