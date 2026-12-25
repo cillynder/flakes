@@ -21,6 +21,7 @@
     packages
     security
     tailscale
+    vlagent
     wireguard
 
     modules.services.banksia

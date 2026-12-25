@@ -58,6 +58,7 @@ in {
     ./system/snapper.nix
     ./system/tailscale.nix
     ./system/virtualisation.nix
+    ./system/vlagent.nix
     ./system/wireguard.nix
   ] // {
     incusv2 = ../incus/module.nix;

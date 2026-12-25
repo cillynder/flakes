@@ -33,5 +33,37 @@
     recommendedOptimisation = true;
     recommendedGzipSettings = true;
     recommendedProxySettings = true;
+
+    commonHttpConfig = ''
+      log_format json_combined escape=json
+        '{'
+            '"time":"$msec",'
+            '"remote_addr":"$remote_addr",'
+            '"request":"$request",'
+            '"request_time":$request_time,'
+            '"host":"$host",'
+            '"request_method":"$request_method",'
+            '"request_uri":"$request_uri",'
+            '"status":"$status",'
+            '"body_bytes_sent":"$body_bytes_sent",'
+            '"http_referer":"$http_referer",'
+            '"http_user_agent":"$http_user_agent"'
+        '}';
+
+      access_log /var/log/nginx/access_json.log json_combined;
+    '';
   };
+  services.logrotate.settings.nginx = {
+    rotate = 3;
+    frequency = "daily";
+  };
+  services.vlagent.extraArgs = [
+    "-fileCollector.glob=/var/log/nginx/access_json.log"
+    "-fileCollector.extraFields=${builtins.toJSON { app = "nginx-access"; }}"
+    "-fileCollector.glob=/var/log/nginx/error.log"
+    "-fileCollector.extraFields=${builtins.toJSON { app = "nginx-error"; }}"
+    "-fileCollector.streamFields=hostname,app"
+    "-fileCollector.msgField=request"
+  ];
+  systemd.services.vlagent.serviceConfig.SupplementaryGroups = [ "nginx" ];
 }
