@@ -119,6 +119,7 @@ in {
         media_startup_check = false;
         trusted_servers = [ "continuwuity.org" "matrix.org" "kyu.re" "suicide.diy" ];
         ignore_remote_content_type_checks = [ "instellate" ];
+        rocksdb_fallocate = false;
 
         allow_prometheus_metrics = true;
         prometheus_metrics_token = metricsConfig.token;
