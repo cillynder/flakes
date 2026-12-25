@@ -158,12 +158,13 @@
           seedling = pkgs.callPackage ./incus/seedling.nix { inherit inputs; };
         };
 
-      deploy.nodes.con2 = {
-        hostname = "con2";
+      deploy.nodes.iodite = {
+        hostname = "iodite";
         sshUser = "root";
+        remoteBuild = true;
         profiles.system = {
           user = "root";
-          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.seedling-x86_64;
+          path = deploy-rs.lib.aarch64-linux.activate.nixos inputs.incus-metrics.nixosConfigurations.metrics-aarch64;
         };
       };
 

@@ -6,10 +6,10 @@
   };
 
   ports = {
-    mautrixDiscord = 29334;
-
     grafana = 3001;
-    vicmetrics = 9428;
+    vicmetrics = 8428;
+    viclogs = 9428;
+    victraces = 10428;
     victraces_grpc = 4317;
   };
 

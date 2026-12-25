@@ -1,5 +1,11 @@
 shared: { config, pkgs, ... }: {
-  networking.firewall.allowedTCPPorts = [ shared.ports.grafana ];
+  networking.firewall.allowedTCPPorts = with shared.ports; [
+    grafana
+    vicmetrics
+    viclogs
+    victraces
+    victraces_grpc
+  ];
 
   systemd.tmpfiles.rules = [
     "d /persist/grafana 700 grafana grafana"
@@ -12,6 +18,16 @@ shared: { config, pkgs, ... }: {
   };
   fileSystems."/var/lib/private/${config.services.victoriametrics.stateDir}" = {
     device = "/persist/victoriametrics";
+    fsType = "none";
+    options = [ "bind" ];
+  };
+  fileSystems."/var/lib/private/${config.services.victorialogs.stateDir}" = {
+    device = "/persist/victorialogs";
+    fsType = "none";
+    options = [ "bind" ];
+  };
+  fileSystems."/var/lib/private/${config.services.victoriatraces.stateDir}" = {
+    device = "/persist/victoriatraces";
     fsType = "none";
     options = [ "bind" ];
   };
@@ -32,6 +48,9 @@ shared: { config, pkgs, ... }: {
     };
 
     declarativePlugins = with pkgs.grafanaPlugins; [
+      jaeger
+      tempo
+      victoriametrics-logs-datasource
       victoriametrics-metrics-datasource
     ];
 
@@ -68,17 +87,43 @@ shared: { config, pkgs, ... }: {
             access = "proxy";
             url = "http://localhost:${toString shared.ports.vicmetrics}";
             isDefault = true;
+            version = 2;
+          }
+          {
+            name = "VictoriaLogs";
+            type = "victoriametrics-logs-datasource";
+            access = "proxy";
+            url = "http://localhost:${toString shared.ports.viclogs}";
+          }
+          {
+            name = "Jaeger (VictoriaTraces)";
+            type = "jaeger";
+            access = "proxy";
+            url = "http://localhost:${toString shared.ports.victraces}/select/jaeger";
+          }
+          {
+            name = "Tempo (VictoriaTraces)";
+            type = "tempo";
+            access = "proxy";
+            url = "http://localhost:${toString shared.ports.victraces}/select/tempo";
           }
         ];
       };
     };
   };
 
+  systemd.services."systemd-journal-upload".after = [ "victorialogs.service" ];
+  systemd.services."systemd-journal-upload".bindsTo = [ "victorialogs.service" ];
+  services.journald.upload = {
+    enable = true;
+    settings.Upload = {
+      URL = "http://localhost:${toString shared.ports.viclogs}/insert/journald";
+    };
+  };
+
   services.victoriametrics = {
     enable = true;
-    extraOptions = [
-      "-httpListenAddr=:${toString shared.ports.vicmetrics}"
-    ];
+    listenAddress=":${toString shared.ports.vicmetrics}";
 
     prometheusConfig = {
       scrape_configs = [
@@ -109,10 +154,17 @@ shared: { config, pkgs, ... }: {
     };
   };
 
+  services.victorialogs = {
+    enable = true;
+    listenAddress=":${toString shared.ports.viclogs}";
+  };
+
   services.victoriatraces = {
     enable = true;
+    listenAddress=":${toString shared.ports.victraces}";
     extraOptions = [
       "-otlpGRPCListenAddr=:${toString shared.ports.victraces_grpc}"
+      "-retentionPeriod=3d"
     ];
   };
 }
