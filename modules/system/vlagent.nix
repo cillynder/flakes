@@ -8,4 +8,9 @@ in {
     enable = true;
     remoteWrite.url = "http://${host}:${toString port}/insert/native";
   };
+
+  services.journald.upload = {
+    enable = true;
+    settings.Upload.URL = "http://127.0.0.1:9429/insert/journald";
+  };
 }
