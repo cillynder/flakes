@@ -47,7 +47,7 @@ in {
       device = "b2:qtnetwork-media/";
       fsType = "rclone";
       options = [
-        "ro"
+        "rw"
         "nodev"
         "_netdev"
         "nofail"
