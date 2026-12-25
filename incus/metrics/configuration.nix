@@ -140,16 +140,16 @@ shared: { config, pkgs, ... }: {
             }
           ];
         }
-        # {
-        #   job_name = "rclone";
-        #   scheme = "http";
-        #   metrics_path = "/metrics";
-        #   static_configs = [
-        #     {
-        #       targets = [ "http://${ip.host4}:${toString ports.rcrc}" ];
-        #     }
-        #   ];
-        # }
+        {
+          job_name = "rclone";
+          scheme = "http";
+          metrics_path = "/metrics";
+          static_configs = [
+            {
+              targets = [ "http://${shared.continuwuity.rcloneHost}:${shared.continuwuity.rclonePort}" ];
+            }
+          ];
+        }
       ];
     };
   };

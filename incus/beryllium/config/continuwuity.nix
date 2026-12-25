@@ -1,6 +1,8 @@
 { name, ports, fqdns, ... }:
 let
   cacheDir = "/persist/bucket_cache";
+  metrics = import ../../metrics/shared.nix;
+  metricsConfig = metrics.continuwuity;
 in {
   host = { pkgs, ... }: {
     services.nginx.virtualHosts."${fqdns.server}" = {
@@ -37,10 +39,10 @@ in {
   guest = { inputs, lib, pkgs, ... }: {
     networking.dhcpcd.wait = "ipv4";
     networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
-    # systemd.tmpfiles.rules = [
-    #   "d ${cacheDir} 700 - -"
-    #   "h ${cacheDir} - - - - +C"
-    # ];
+    systemd.tmpfiles.rules = [
+      "d ${cacheDir} 700 - -"
+      "h ${cacheDir} - - - - +C"
+    ];
 
     environment.systemPackages = [ pkgs.rclone ];
     fileSystems."/persist/continuwuity/media_mount" = {
@@ -69,9 +71,9 @@ in {
         "vfs_refresh"
         "cache_dir=${cacheDir}"
         "poll_interval=0"
-        # "rc"
-        # "rc_enable_metrics"
-        # "rc_addr=${ip.host4}:${toString ports.rcrc}"
+        "rc"
+        "rc_enable_metrics"
+        "rc_addr=:${metricsConfig.rclonePort}"
         "no_modtime"
       ];
     };
@@ -98,10 +100,10 @@ in {
     services.matrix-continuwuity = {
       enable = true;
       package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      # extraEnvironment = {
-      #   OTEL_EXPORTER_OTLP_ENDPOINT = "http://${ip.client4}:${toString ports.victraces_grpc}";
-      #   OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
-      # };
+      extraEnvironment = {
+        OTEL_EXPORTER_OTLP_ENDPOINT = "http://${metrics.hostname}:${toString metrics.ports.victraces_grpc}";
+        OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
+      };
       settings.global = {
         address = [ "0.0.0.0" ];
         port = [ ports.continuwuity ];
@@ -119,8 +121,8 @@ in {
         ignore_remote_content_type_checks = [ "instellate" ];
 
         allow_prometheus_metrics = true;
-        prometheus_metrics_token = (import ../../metrics/shared.nix).continuwuity.token;
-        # allow_otlp = true;
+        prometheus_metrics_token = metricsConfig.token;
+        allow_otlp = true;
         well_known = {
           client = "https://${fqdns.server}";
           server = "${fqdns.server}:443";
