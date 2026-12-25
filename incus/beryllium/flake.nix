@@ -25,6 +25,7 @@
     name = shared.name;
     config = { imports = [
       ../base.nix
+      ./logs.nix
       continuwuity.guest
       livekit.guest
       mautrix-discord.guest

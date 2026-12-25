@@ -13,4 +13,9 @@ in {
     enable = true;
     settings.Upload.URL = "http://127.0.0.1:9429/insert/journald";
   };
+
+  services.journald.settings.Journal = {
+    SystemMaxUse = "500M";
+    MaxRetentionSec = "7day";
+  };
 }

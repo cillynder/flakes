@@ -35,9 +35,17 @@
     recommendedProxySettings = true;
 
     commonHttpConfig = ''
+      map $status $log_level {
+        default  info;
+        404      info;
+        ~^4      warn;
+        ~^5      error;
+      }
+
       log_format json_combined escape=json
         '{'
             '"time":"$msec",'
+            '"level":"$log_level",'
             '"remote_addr":"$remote_addr",'
             '"request":"$request",'
             '"request_time":$request_time,'
