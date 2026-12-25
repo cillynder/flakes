@@ -219,6 +219,31 @@ in {
             "[BODY] == OK"
           ];
         }
+
+        {
+          name = "alyssum";
+          url = "icmp://alyssum";
+          group = "ping";
+          conditions = [
+            "[CONNECTED] == true"
+          ];
+        }
+        {
+          name = "beryllium";
+          url = "icmp://beryllium";
+          group = "ping";
+          conditions = [
+            "[CONNECTED] == true"
+          ];
+        }
+        {
+          name = "iodite";
+          url = "icmp://iodite";
+          group = "ping";
+          conditions = [
+            "[CONNECTED] == true"
+          ];
+        }
       ];
     }
     ;
