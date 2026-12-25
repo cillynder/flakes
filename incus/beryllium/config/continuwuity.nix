@@ -31,17 +31,18 @@ in {
       locations."/.well-known/matrix".proxyPass = "http://${name}:${toString ports.continuwuity}";
     };
 
-    environment.systemPackages = [ pkgs.rclone ];
     age.secrets.rclone_beryllium.file = ../../../secrets/rclone_beryllium.age;
   };
 
   guest = { inputs, lib, pkgs, ... }: {
+    networking.dhcpcd.wait = "ipv4";
     networking.firewall.allowedTCPPorts = with ports; [ continuwuity ];
-    systemd.tmpfiles.rules = [
-      "d ${cacheDir} 700 - -"
-      "h ${cacheDir} - - - - +C"
-    ];
+    # systemd.tmpfiles.rules = [
+    #   "d ${cacheDir} 700 - -"
+    #   "h ${cacheDir} - - - - +C"
+    # ];
 
+    environment.systemPackages = [ pkgs.rclone ];
     fileSystems."/persist/continuwuity/media_mount" = {
       device = "b2:qtnetwork-media/";
       fsType = "rclone";
@@ -78,7 +79,12 @@ in {
     fileSystems."/persist/continuwuity/media" = {
       device = "/persist/continuwuity/media_mount";
       fsType = "none";
-      options = [ "rbind" ];
+      options = [
+        "rbind"
+        "_netdev"
+        "nofail"
+        "x-systemd.requires-mounts-for=/persist/continuwuity/media_mount"
+      ];
     };
 
     fileSystems."/var/lib/continuwuity" = {
@@ -88,6 +94,7 @@ in {
     };
 
     systemd.services.continuwuity.serviceConfig.DynamicUser = lib.mkForce false;
+    systemd.services.continuwuity.after = [ "persist-continuwuity-media.mount" ];
     services.matrix-continuwuity = {
       enable = true;
       package = inputs.continuwuity.packages.${pkgs.stdenv.hostPlatform.system}.default;
