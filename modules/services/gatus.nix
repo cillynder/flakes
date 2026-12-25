@@ -25,8 +25,7 @@ in {
         {
           name = "forgejo (citrine)";
           url = "https://lab.lava.moe/api/healthz";
-          group = "public";
-          # extra-labels = [ "public" ];
+          group = "1-public";
           conditions = [
             "[STATUS] == 200"
             "[BODY].status == pass"
@@ -35,8 +34,7 @@ in {
         {
           name = "immich-proxy";
           url = "https://memo.lava.moe/share/healthcheck";
-          group = "public";
-          # extra-labels = [ "public" ];
+          group = "1-public";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == ok"
@@ -45,8 +43,7 @@ in {
         {
           name = "niks3";
           url = "https://store.lava.moe/api/cache-stats";
-          group = "public";
-          # extra-labels = [ "public" ];
+          group = "1-public";
           conditions = [
             "[STATUS] == 200"
             "has([BODY].objects) == true"
@@ -55,8 +52,7 @@ in {
         {
           name = "searxng";
           url = "https://search.lava.moe/healthz";
-          group = "public";
-          # extra-labels = [ "public" ];
+          group = "1-public";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
@@ -66,9 +62,8 @@ in {
         {
           name = "continuwuity";
           url = "https://beryllium.qtnet.work/_matrix/federation/v1/version";
-          group = "public:matrix (beryllium)";
+          group = "1-public:matrix (beryllium)";
           # TODO: https://github.com/TwiN/gatus/pull/1924
-          # extra-labels = [ "public" ];
           conditions = [
             "[STATUS] == 200"
             "has([BODY].server) == true"
@@ -77,7 +72,7 @@ in {
         {
           name = "livekit";
           url = "https://livekit.qtnet.work";
-          group = "public:matrix (beryllium)";
+          group = "1-public:matrix (beryllium)";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
@@ -86,7 +81,7 @@ in {
         {
           name = "mautrix-discord";
           url = "https://md-proxy.qtnet.work/_matrix/mau/ready";
-          group = "public:matrix (beryllium)";
+          group = "1-public:matrix (beryllium)";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == {}"
@@ -96,7 +91,7 @@ in {
         {
           name = "grafana";
           url = "https://metrics.qtnet.work/api/health";
-          group = "local:metrics (iodite)";
+          group = "2-local:metrics (iodite)";
           conditions = [
             "[STATUS] == 200"
             "[BODY].database == ok"
@@ -105,7 +100,7 @@ in {
         {
           name = "victoriametrics";
           url = metricsUrl.vicmetrics;
-          group = "local:metrics (iodite)";
+          group = "2-local:metrics (iodite)";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
@@ -114,7 +109,7 @@ in {
         {
           name = "victorialogs";
           url = metricsUrl.viclogs;
-          group = "local:metrics (iodite)";
+          group = "2-local:metrics (iodite)";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
@@ -123,7 +118,7 @@ in {
         {
           name = "victoriatraces";
           url = metricsUrl.victraces;
-          group = "local:metrics (iodite)";
+          group = "2-local:metrics (iodite)";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
@@ -133,8 +128,7 @@ in {
         {
           name = "pastel";
           url = "https://cilly.moe";
-          group = "public:website";
-          # extra-labels = [ "public" "website" ];
+          group = "1-public:website";
           conditions = [
             "[STATUS] == 200"
           ];
@@ -142,8 +136,7 @@ in {
         {
           name = "pastel-alt";
           url = "https://cilly.dev";
-          group = "public:website";
-          # extra-labels = [ "public" "website" ];
+          group = "1-public:website";
           conditions = [
             "[STATUS] == 200"
           ];
@@ -151,8 +144,7 @@ in {
         {
           name = "lava";
           url = "https://lava.moe";
-          group = "public:website";
-          # extra-labels = [ "public" "website" ];
+          group = "1-public:website";
           conditions = [
             "[STATUS] == 200"
           ];
@@ -161,8 +153,7 @@ in {
         {
           name = "vaultwarden (diamond)";
           url = "https://astransia.lava.moe/api/alive";
-          group = "local";
-          # extra-labels = [ "local" ];
+          group = "2-local";
           conditions = [
             "[STATUS] == 200"
             "len([BODY]) > 0"
@@ -172,8 +163,7 @@ in {
         {
           name = "transmission (amethyst)";
           url = "https://amethyst.lava.moe/transmission/web/";
-          group = "local:home";
-          # extra-labels = [ "local" "home" ];
+          group = "2-local:home";
           conditions = [
             "[STATUS] == 200"
             "len([BODY]) > 0"
@@ -182,8 +172,7 @@ in {
         {
           name = "home-assistant (meadow)";
           url = "https://home.lava.moe/manifest.json";
-          group = "local:home";
-          # extra-labels = [ "local" "home" ];
+          group = "2-local:home";
           conditions = [
             "[STATUS] == 200"
             "has([BODY].name) == true"
@@ -192,8 +181,7 @@ in {
         {
           name = "immich";
           url = "https://photos.lava.moe/api/server/ping";
-          group = "local:home";
-          # extra-labels = [ "local" "home" ];
+          group = "2-local:home";
           conditions = [
             "[STATUS] == 200"
             "[BODY].res == pong"
@@ -202,8 +190,7 @@ in {
         {
           name = "navidrome (emerald)";
           url = "https://navia.lava.moe/ping";
-          group = "local:home";
-          # extra-labels = [ "local" "home" ];
+          group = "2-local:home";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == ."
@@ -212,8 +199,7 @@ in {
         {
           name = "opencloud (garnet)";
           url = "https://cloud.lava.moe/healthz";
-          group = "local:home";
-          # extra-labels = [ "local" "home" ];
+          group = "2-local:home";
           conditions = [
             "[STATUS] == 200"
             "[BODY] == OK"
@@ -223,7 +209,7 @@ in {
         {
           name = "alyssum";
           url = "icmp://alyssum";
-          group = "ping";
+          group = "3-ping";
           conditions = [
             "[CONNECTED] == true"
           ];
@@ -231,7 +217,7 @@ in {
         {
           name = "beryllium";
           url = "icmp://beryllium";
-          group = "ping";
+          group = "3-ping";
           conditions = [
             "[CONNECTED] == true"
           ];
@@ -239,7 +225,7 @@ in {
         {
           name = "iodite";
           url = "icmp://iodite";
-          group = "ping";
+          group = "3-ping";
           conditions = [
             "[CONNECTED] == true"
           ];
