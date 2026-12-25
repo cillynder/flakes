@@ -22,6 +22,7 @@
     security
     tailscale
     vlagent
+    vmagent
     wireguard
 
     modules.services.banksia

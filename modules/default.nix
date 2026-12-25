@@ -59,6 +59,7 @@ in {
     ./system/tailscale.nix
     ./system/virtualisation.nix
     ./system/vlagent.nix
+    ./system/vmagent.nix
     ./system/wireguard.nix
   ] // {
     incusv2 = ../incus/module.nix;

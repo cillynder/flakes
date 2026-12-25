@@ -1,9 +1,25 @@
-{ config, ... }: {
+{ config, lib, ... }: {
   age.secrets.restic_env.file = ../../secrets/restic_env.age;
   age.secrets.restic_pass.file = ../../secrets/restic_pass.age;
   age.secrets.restic_url.file = ../../secrets/restic_url.age;
 
   me.binds."/dandelion/containers" = "/persist/containers";
+
+  services.prometheus.exporters.restic = lib.mkIf config.services.vmagent.enable {
+    enable = true;
+    environmentFile = config.age.secrets.restic_env.path;
+    passwordFile = config.age.secrets.restic_pass.path;
+    repositoryFile = config.age.secrets.restic_url.path;
+  };
+  services.vmagent.prometheusConfig.scrape_configs = [
+    {
+      job_name = "restic";
+      scheme = "http";
+      static_configs = [{
+        targets = [ "http://localhost:${toString config.services.prometheus.exporters.restic.port}" ];
+      }];
+    }
+  ];
 
   services.restic.backups."dandelion-containers" = {
     initialize = true;

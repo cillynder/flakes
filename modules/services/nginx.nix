@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, lib, ... }: {
   networking.firewall.allowedTCPPorts = [ 80 443 ];
   networking.firewall.allowedUDPPorts = [ 443 ];
   security.acme = {
@@ -33,6 +33,7 @@
     recommendedOptimisation = true;
     recommendedGzipSettings = true;
     recommendedProxySettings = true;
+    statusPage = config.services.vmagent.enable;
 
     commonHttpConfig = ''
       map $status $log_level {
@@ -61,6 +62,7 @@
       access_log /var/log/nginx/access_json.log json_combined;
     '';
   };
+
   services.logrotate.settings.nginx = {
     rotate = 3;
     frequency = "daily";
@@ -74,4 +76,16 @@
     "-fileCollector.msgField=request"
   ];
   systemd.services.vlagent.serviceConfig.SupplementaryGroups = [ "nginx" ];
+
+  services.prometheus.exporters.nginx.enable = config.services.vmagent.enable;
+  services.vmagent.prometheusConfig.scrape_configs = [
+    {
+      job_name = "nginx";
+      scheme = "http";
+      metrics_path = "/metrics";
+      static_configs = [{
+        targets = [ "http://localhost:${toString config.services.prometheus.exporters.nginx.port}" ];
+      }];
+    }
+  ];
 }
