@@ -30,7 +30,6 @@
     modules.services.beszel-hub
     modules.services.gatus
     modules.services.nginx
-    modules.services.searxng
     modules.services.unbound
     modules.services.website
 

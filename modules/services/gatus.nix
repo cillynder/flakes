@@ -49,15 +49,6 @@ in {
             "has([BODY].objects) == true"
           ];
         }
-        {
-          name = "searxng";
-          url = "https://search.lava.moe/healthz";
-          group = "1-public";
-          conditions = [
-            "[STATUS] == 200"
-            "[BODY] == OK"
-          ];
-        }
 
         {
           name = "continuwuity";
