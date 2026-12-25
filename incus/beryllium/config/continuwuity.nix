@@ -32,7 +32,7 @@ in {
     };
 
     environment.systemPackages = [ pkgs.rclone ];
-    # age.secrets.rclone_beryllium.file = ../../secrets/rclone_beryllium.age;
+    age.secrets.rclone_beryllium.file = ../../../secrets/rclone_beryllium.age;
   };
 
   guest = { inputs, lib, pkgs, ... }: {
@@ -42,44 +42,44 @@ in {
       "h ${cacheDir} - - - - +C"
     ];
 
-    # fileSystems."/persist/continuwuity/media_mount" = {
-    #   device = "b2:qtnetwork-media/";
-    #   fsType = "rclone";
-    #   options = [
-    #     "rw"
-    #     "nodev"
-    #     "_netdev"
-    #     "nofail"
-    #     "allow_other"
-    #     "args2env"
-    #     "config=${config.age.secrets.rclone_beryllium.path}"
-    #     "attr_timeout=7d"
-    #     "dir_cache_time=7d"
-    #     "cache_dir=${cacheDir}"
-    #     "vfs_cache_mode=full"
-    #     "vfs_cache_max_age=60d"
-    #     "vfs_cache_max_size=35G"
-    #     "vfs_cache_min_free_space=15G"
-    #     "vfs_read_chunk_size=8M"
-    #     "vfs_read_chunk_streams=16"
-    #     "vfs_read_ahead=32M"
-    #     "vfs_write_back=1m"
-    #     "vfs_cache_poll_interval=2h"
-    #     "vfs_refresh"
-    #     "cache_dir=${cacheDir}"
-    #     "poll_interval=0"
-    #     "rc"
-    #     "rc_enable_metrics"
-    #     "rc_addr=${ip.host4}:${toString ports.rcrc}"
-    #     "no_modtime"
-    #   ];
-    # };
-    #
-    # fileSystems."/persist/continuwuity/media" = {
-    #   device = "/persist/continuwuity/media_mount";
-    #   fsType = "none";
-    #   options = [ "rbind" ];
-    # };
+    fileSystems."/persist/continuwuity/media_mount" = {
+      device = "b2:qtnetwork-media/";
+      fsType = "rclone";
+      options = [
+        "ro"
+        "nodev"
+        "_netdev"
+        "nofail"
+        "allow_other"
+        "args2env"
+        "config=/binds/rclone_beryllium"
+        "attr_timeout=7d"
+        "dir_cache_time=7d"
+        "cache_dir=${cacheDir}"
+        "vfs_cache_mode=full"
+        "vfs_cache_max_age=60d"
+        "vfs_cache_max_size=35G"
+        "vfs_cache_min_free_space=15G"
+        "vfs_read_chunk_size=8M"
+        "vfs_read_chunk_streams=16"
+        "vfs_read_ahead=32M"
+        "vfs_write_back=1m"
+        "vfs_cache_poll_interval=2h"
+        "vfs_refresh"
+        "cache_dir=${cacheDir}"
+        "poll_interval=0"
+        # "rc"
+        # "rc_enable_metrics"
+        # "rc_addr=${ip.host4}:${toString ports.rcrc}"
+        "no_modtime"
+      ];
+    };
+
+    fileSystems."/persist/continuwuity/media" = {
+      device = "/persist/continuwuity/media_mount";
+      fsType = "none";
+      options = [ "rbind" ];
+    };
 
     fileSystems."/var/lib/continuwuity" = {
       device = "/persist/continuwuity";

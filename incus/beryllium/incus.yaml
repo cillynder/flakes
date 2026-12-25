@@ -15,3 +15,9 @@ devices:
     path: /binds/mautrix_discord_env
     readonly: true
     shift: true
+  rclone_beryllium:
+    type: disk
+    source: /run/agenix/rclone_beryllium
+    path: /binds/rclone_beryllium
+    readonly: true
+    shift: true

@@ -706,6 +706,7 @@
     "incus-beryllium": {
       "inputs": {
         "continuwuity": "continuwuity_2",
+        "ncro": "ncro",
         "nixpkgs": "nixpkgs_16"
       },
       "locked": {
@@ -720,7 +721,7 @@
     },
     "incus-metrics": {
       "inputs": {
-        "ncro": "ncro",
+        "ncro": "ncro_2",
         "nixpkgs": "nixpkgs_17"
       },
       "locked": {
@@ -771,7 +772,7 @@
     "ncro": {
       "inputs": {
         "nixpkgs": [
-          "incus-metrics",
+          "incus-beryllium",
           "nixpkgs"
         ]
       },
@@ -790,6 +791,27 @@
       }
     },
     "ncro_2": {
+      "inputs": {
+        "nixpkgs": [
+          "incus-metrics",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797198213,
+        "narHash": "sha256-1DxQEE8/Oz1kXK/0/KzMOiic5qoXS31smFMggvhwYUM=",
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "rev": "36ac0cf849fd88c965d03a0a5359c95e222609e3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "type": "github"
+      }
+    },
+    "ncro_3": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -1438,7 +1460,7 @@
         "incus-beryllium": "incus-beryllium",
         "incus-metrics": "incus-metrics",
         "linux-tkg": "linux-tkg",
-        "ncro": "ncro_2",
+        "ncro": "ncro_3",
         "neovim-nightly": "neovim-nightly",
         "niks3": "niks3",
         "niri": "niri",
