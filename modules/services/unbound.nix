@@ -59,7 +59,7 @@ in {
 
       server = {
         # TODO: fix this
-        interface = [ "127.0.0.1" "::1" "tailscale0" "wg0" "ve-beryllium" "ve-citrine" "ve-diamond" ];
+        interface = [ "127.0.0.1" "::1" "tailscale0" "wg0" "ve-citrine" "ve-diamond" ];
         access-control = [
           "127.0.0.1/8      allow"
           "10.0.0.0/8       allow"
@@ -70,6 +70,7 @@ in {
           "${gcSecrets.wireguard.ipv6Subnet}:/80 allow"
         ];
         domain-insecure = [ "\"local.lava.moe\"" "\"ts.net.\"" ];
+        extended-statistics = true;
         local-zone = [ "\"warden.local.lava.moe.\" redirect" ];
         local-data = [
           "\"warden.local.lava.moe. IN A 10.100.0.2\""
@@ -81,4 +82,23 @@ in {
   };
 
   systemd.services.unbound.serviceConfig.ReadWritePaths = [ dir ];
+
+  services.prometheus.exporters.unbound = {
+    enable = config.services.vmagent.enable;
+    unbound = {
+      ca = "${dir}/unbound_server.pem";
+      certificate = "${dir}/unbound_control.pem";
+      key = "${dir}/unbound_control.key";
+    };
+  };
+  services.vmagent.prometheusConfig.scrape_configs = [
+    {
+      job_name = "unbound";
+      scheme = "http";
+      metrics_path = "/metrics";
+      static_configs = [{
+        targets = [ "http://localhost:${toString config.services.prometheus.exporters.unbound.port}" ];
+      }];
+    }
+  ];
 }
