@@ -42,7 +42,7 @@ shared: { config, pkgs, ... }: {
         domain = shared.fqdns.grafana;
         enable_gzip = true;
       };
-      "auth.anonymous".enabled = true;
+      "auth.anonymous".enabled = false;
       security.secret_key = "$__env{GRAFANA_KEY}";
       analytics.reporting_enabled = false;
     };
