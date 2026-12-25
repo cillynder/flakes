@@ -36,7 +36,6 @@
     inputs.incus-beryllium.nixosModule
     inputs.incus-metrics.nixosModule
 
-    # inputs.c-beryllium.nixosModule
     inputs.c-citrine.nixosModule
     inputs.c-diamond.nixosModule
     # inputs.c-fluorite.nixosModule
