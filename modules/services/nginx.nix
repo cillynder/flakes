@@ -26,6 +26,10 @@
     };
   };
 
+  systemd.services.nginx.after = lib.mkIf config.services.unbound.enable [ "unbound.service" ];
+  systemd.services.nginx.requires = lib.mkIf config.services.unbound.enable [ "unbound.service" ];
+  systemd.services.nginx-config-reload.after = lib.mkIf config.services.unbound.enable [ "unbound.service" ];
+  systemd.services.nginx-config-reload.requires = lib.mkIf config.services.unbound.enable [ "unbound.service" ];
   services.nginx = {
     enable = true;
     enableReload = true;
