@@ -221,11 +221,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797234147,
-        "narHash": "sha256-1FQxefituXG63RWJkmjnFkn6MJ+El7kQC4r5QXvWpik=",
+        "lastModified": 1798167603,
+        "narHash": "sha256-TG4kGiBauv4REHu1d84fBo8V3K011Gm6yPVQiaV2PbM=",
         "ref": "qt",
-        "rev": "4ce1d389d3b66c95228243c6ae2178b7f195a7e4",
-        "revCount": 8537,
+        "rev": "fb0adba174f790f87c4c4158e1c4fa5f5687d740",
+        "revCount": 8556,
         "type": "git",
         "url": "https://lab.lava.moe/qtnetwork/continuwuity"
       },
@@ -648,11 +648,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797198213,
-        "narHash": "sha256-1DxQEE8/Oz1kXK/0/KzMOiic5qoXS31smFMggvhwYUM=",
+        "lastModified": 1798161819,
+        "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
         "owner": "manic-systems",
         "repo": "ncro",
-        "rev": "36ac0cf849fd88c965d03a0a5359c95e222609e3",
+        "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
         "type": "github"
       },
       "original": {
