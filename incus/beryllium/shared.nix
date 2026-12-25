@@ -2,7 +2,7 @@
   name = "beryllium";
 
   # for livekit forwarding
-  ip = "100.68.5.234";
+  ip = "100.68.26.140";
 
   fqdns = rec {
     name = "qtnet.work";

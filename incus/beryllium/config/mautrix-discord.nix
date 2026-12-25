@@ -10,7 +10,7 @@
     };
   };
 
-  guest = { config, ... }: {
+  guest = { config, pkgs, ... }: {
     networking.firewall.allowedTCPPorts = [ ports.mautrixDiscord ];
 
     fileSystems."${config.services.mautrix-discord.dataDir}" = {
@@ -24,6 +24,18 @@
     ];
     services.mautrix-discord = {
       enable = true;
+      package = pkgs.mautrix-discord.overrideAttrs(o: rec {
+        version = "0.7.8";
+
+        src = pkgs.fetchFromGitHub {
+          owner = "mautrix";
+          repo = "discord";
+          rev = "v${version}";
+          hash = "sha256-Lh0nqTLLidQanael88vyI7qUTSzkiYvBOgecl7dwuwY=";
+        };
+
+        vendorHash = "sha256-X8+1BEKwIKd24MFOlWSdh4ce6MF0CY1AA7LMkWdYzu0=";
+      });
       environmentFile = "/binds/mautrix_discord_env";
       settings = {
         homeserver = {

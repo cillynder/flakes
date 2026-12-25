@@ -57,7 +57,7 @@
       settings = {
         room.auto_create = false;
         port = ports.livekit;
-        bind_addresses = [ "10.30.2.2" ];
+        bind_addresses = [ "0.0.0.0" ];
         rtc = {
           tcp_port = ports.livekitRtc;
           port_range_start = ports.livekitStart;

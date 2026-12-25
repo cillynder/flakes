@@ -168,13 +168,23 @@
         };
       };
 
+      deploy.nodes.beryllium = {
+        hostname = "beryllium";
+        sshUser = "root";
+        remoteBuild = true;
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.aarch64-linux.activate.nixos inputs.incus-beryllium.nixosConfigurations.beryllium-aarch64;
+        };
+      };
+
       deploy.nodes.beryllium-staging = {
         hostname = "beryllium-staging";
         sshUser = "root";
         remoteBuild = true;
         profiles.system = {
           user = "root";
-          path = deploy-rs.lib.x86_64-linux.activate.nixos inputs.incus-metrics.nixosConfigurations.beryllium-staging-x86_64;
+          path = deploy-rs.lib.x86_64-linux.activate.nixos inputs.incus-beryllium.nixosConfigurations.beryllium-staging-x86_64;
         };
       };
 

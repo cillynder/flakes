@@ -18,22 +18,22 @@
     shared = import ./shared.nix;
 
     continuwuity = import ./config/continuwuity.nix shared;
-    # livekit = import ./config/livekit.nix shared;
-    # mautrix-discord = import ./config/mautrix-discord.nix shared;
+    livekit = import ./config/livekit.nix shared;
+    mautrix-discord = import ./config/mautrix-discord.nix shared;
   in (import ../flake_seed.nix {
     inherit inputs;
     name = shared.name;
     config = { imports = [
       ../base.nix
       continuwuity.guest
-      # livekit.guest
-      # mautrix-discord.guest
+      livekit.guest
+      mautrix-discord.guest
     ]; };
     hostConfig = { imports = [
       ./host.nix
       continuwuity.host
-      # livekit.host
-      # mautrix-discord.host
+      livekit.host
+      mautrix-discord.host
     ]; };
     extraOutputs = {
       packages."aarch64-linux".continuwuity = inputs.continuwuity.packages.aarch64-linux.default;
