@@ -10,6 +10,7 @@ in {
       forceSSL = true;
       http3 = true;
       quic = true;
+      reuseport = true;
       extraConfig = ''
         add_header_inherit merge;
         add_header Alt-Svc 'h3=":443"; ma=86400' always;
