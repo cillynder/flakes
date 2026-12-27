@@ -19,6 +19,7 @@
     home-manager
 
     base
+    docker
     kernel
     incus
     nix-stable
@@ -49,5 +50,6 @@
   ];
 
   me.environment = "headless";
+  me.binds."/var/lib/docker" = "docker";
   services.syncthing.user = lib.mkForce "hana";
 }
