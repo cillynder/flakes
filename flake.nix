@@ -187,6 +187,15 @@
         };
       };
 
+      deploy.nodes.alyssum = {
+        hostname = "alyssum";
+        sshUser = "root";
+        fastConnection = true;
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.alyssum;
+        };
+      };
       deploy.nodes.dandelion = {
         hostname = "dandelion";
         sshUser = "root";
