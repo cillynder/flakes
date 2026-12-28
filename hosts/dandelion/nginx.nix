@@ -15,4 +15,9 @@
     forceSSL = true;
     locations."/".proxyPass = "http://100.67.2.2";
   };
+  services.nginx.virtualHosts."mbm.lava.moe" = {
+    useACMEHost = "lava.moe";
+    forceSSL = true;
+    locations."/".proxyPass = "http://100.67.2.1:5000";
+  };
 }
