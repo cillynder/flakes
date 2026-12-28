@@ -26,6 +26,7 @@
     packages
     security
     tailscale
+    vlagent
 
     modules.services.beszel-agent
     modules.services.nginx
