@@ -22,6 +22,7 @@ in {
     ./services/beszel-hub.nix
     ./services/gatus.nix
     ./services/jellyfin.nix
+    ./services/koito.nix
     ./services/nginx.nix
     ./services/postgres.nix
     ./services/searxng.nix

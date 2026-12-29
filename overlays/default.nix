@@ -6,6 +6,7 @@ builtins.map (path: import path) [
   ./ghidra.nix
   ./hyprland.nix
   ./jetbrains.nix
+  ./koito.nix
   ./material-icons.nix
   ./prometheus-restic-exporter.nix
   ./steam.nix

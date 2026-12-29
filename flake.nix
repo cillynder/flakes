@@ -147,6 +147,7 @@
           inherit (pkgs)
             eww
             hyprland
+            koito
             neovim
             wpa_supplicant
             ;

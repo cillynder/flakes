@@ -29,6 +29,7 @@
     modules.services.beszel-agent
     modules.services.beszel-hub
     modules.services.gatus
+    modules.services.koito
     modules.services.nginx
     modules.services.unbound
     modules.services.website

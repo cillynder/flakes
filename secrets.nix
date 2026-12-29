@@ -22,6 +22,7 @@ in {
   "secrets/beszel_ed25519.age".publicKeys = [ dandelion rin ];
   "secrets/beszel_token.age".publicKeys = [ alyssum dandelion rin ];
   "secrets/grafana_key.age".publicKeys = [ blossom dandelion rin ];
+  "secrets/koito_env.age".publicKeys = [ alyssum blossom dandelion rin ];
   "secrets/mautrix_discord_env.age".publicKeys = [ blossom dandelion rin ];
   "secrets/navidrome_env.age".publicKeys = [ alyssum dandelion rin ];
   "secrets/rclone_beryllium.age".publicKeys = [ blossom dandelion rin ];
