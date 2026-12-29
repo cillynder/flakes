@@ -7,6 +7,7 @@ builtins.map (path: import path) [
   ./hyprland.nix
   ./jetbrains.nix
   ./material-icons.nix
+  ./prometheus-restic-exporter.nix
   ./steam.nix
   ./utillinux.nix
   ./wpa-supplicant.nix
