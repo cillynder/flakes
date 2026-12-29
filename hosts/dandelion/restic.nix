@@ -5,24 +5,6 @@
 
   me.binds."/dandelion/containers" = "/persist/containers";
 
-  services.prometheus.exporters.restic = lib.mkIf config.services.vmagent.enable {
-    enable = true;
-    environmentFile = config.age.secrets.restic_env.path;
-    passwordFile = config.age.secrets.restic_pass.path;
-    repositoryFile = config.age.secrets.restic_url.path;
-  };
-  # https://github.com/NixOS/nixpkgs/pull/513633/changes :/
-  systemd.services."prometheus-restic-exporter".environment.RESTIC_CACHE_DIR = lib.mkForce "%C/restic-exporter";
-  services.vmagent.prometheusConfig.scrape_configs = [
-    {
-      job_name = "restic";
-      scheme = "http";
-      static_configs = [{
-        targets = [ "http://localhost:${toString config.services.prometheus.exporters.restic.port}" ];
-      }];
-    }
-  ];
-
   services.restic.backups."dandelion-containers" = {
     initialize = true;
     createWrapper = true;
